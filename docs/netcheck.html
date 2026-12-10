@@ -3,18 +3,22 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- Thu, 2024-07-18 10:40+0530 -->
+<!-- Thu, 2026-12-10 19:26+0530 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>netcheck - identify connected network</title>
 <meta name="author" content="Pradyumna Paranjape" />
 <meta name="generator" content="Org Mode" />
-<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/htmlize.css"/>
-<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/htmlize.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/code-copy.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/search.css"/>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/lib/js/jquery.stickytableheaders.min.js"></script>
-<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/vendor/stickytableheaders/jquery.stickytableheaders.min.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/search.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/code-copy.js"></script>
 </head>
 <body>
 <div id="content" class="content">
@@ -23,58 +27,56 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org0ba8181">Description</a>
+<li><a href="#org3a8f531">Description</a>
 <ul>
-<li><a href="#org95a1f39">IP-ADDRESS</a></li>
-<li><a href="#orgf9a0b58">AP-ADDRESS</a></li>
-<li><a href="#org891adef">Net-State-Code</a></li>
+<li><a href="#orga41c5ff">IP-ADDRESS</a></li>
+<li><a href="#org8df6c78">AP-ADDRESS</a></li>
+<li><a href="#org0e47e6e">Net-State-Code</a></li>
 </ul>
 </li>
-<li><a href="#org265c626">Setup</a></li>
-<li><a href="#org4561f12">Code</a>
+<li><a href="#orge675fb8">Setup</a></li>
+<li><a href="#orgb1df45b">Code</a>
 <ul>
-<li><a href="#org7c8beae">Handle global variables and exits</a></li>
-<li><a href="#orgc4cc047">Identify intranet</a></li>
-<li><a href="#org203ed8d">ping</a></li>
-<li><a href="#org13b9208">Main routine call</a></li>
+<li><a href="#org422b991">Handle global variables and exits</a></li>
+<li><a href="#orgf73c4ed">Identify intranet</a></li>
+<li><a href="#orgaf2d6a0">ping</a></li>
+<li><a href="#org01080d8">Main routine call</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-
-<div id="outline-container-org0ba8181" class="outline-2">
-<h2 id="org0ba8181">Description</h2>
-<div class="outline-text-2" id="text-org0ba8181">
+<div id="outline-container-org3a8f531" class="outline-2">
+<h2 id="org3a8f531">Description</h2>
+<div class="outline-text-2" id="text-org3a8f531">
 <p>
 Identify connected network.
 Print the following string
 </p>
-<pre class="example" id="orga0b5776">
+<pre class="example" id="orgf88f8aa">
 &lt;IP-ADDRESS&gt;\t&lt;AP-ADDRESS&gt;\t&lt;Net-State-Code&gt;
 </pre>
 </div>
-<div id="outline-container-org95a1f39" class="outline-3">
-<h3 id="org95a1f39">IP-ADDRESS</h3>
-<div class="outline-text-3" id="text-org95a1f39">
+<div id="outline-container-orga41c5ff" class="outline-3">
+<h3 id="orga41c5ff">IP-ADDRESS</h3>
+<div class="outline-text-3" id="text-orga41c5ff">
 <p>
-Output of <code>hostname -I</code>
+Output of <code>hostname -I</code>.
+It that returns a localhost ip (127.x.x.x), extract from <code>ip</code> command.
 </p>
 </div>
 </div>
-
-<div id="outline-container-orgf9a0b58" class="outline-3">
-<h3 id="orgf9a0b58">AP-ADDRESS</h3>
-<div class="outline-text-3" id="text-orgf9a0b58">
+<div id="outline-container-org8df6c78" class="outline-3">
+<h3 id="org8df6c78">AP-ADDRESS</h3>
+<div class="outline-text-3" id="text-org8df6c78">
 <p>
 Access-Point address. Default route to which packets are sent.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org891adef" class="outline-3">
-<h3 id="org891adef">Net-State-Code</h3>
-<div class="outline-text-3" id="text-org891adef">
+<div id="outline-container-org0e47e6e" class="outline-3">
+<h3 id="org0e47e6e">Net-State-Code</h3>
+<div class="outline-text-3" id="text-org0e47e6e">
 <p>
 5-bit number representing inferred state of network
 </p>
@@ -88,10 +90,9 @@ Access-Point address. Default route to which packets are sent.
 </div>
 </div>
 </div>
-
-<div id="outline-container-org265c626" class="outline-2">
-<h2 id="org265c626">Setup</h2>
-<div class="outline-text-2" id="text-org265c626">
+<div id="outline-container-orge675fb8" class="outline-2">
+<h2 id="orge675fb8">Setup</h2>
+<div class="outline-text-2" id="text-orge675fb8">
 <p>
 Following variables should be declared by adding lines to
 <code>${XDG_CONFIG_HOME:-${HOME/.config}/(pvt|local).d/.&lt;some_name&gt;rc</code>
@@ -102,65 +103,73 @@ Following variables should be declared by adding lines to
 </ul>
 
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-variable-name">home_ap</span>=<span class="org-string">"10.0.0.1 10.0.0.2"</span>
+<pre class="src src-sh"><code><span class="org-variable-name">home_ap</span>=<span class="org-string">"10.0.0.1 10.0.0.2"</span>
 <span class="org-variable-name">work_ap</span>=<span class="org-string">"192.168.0.1 192.168.1.1"</span>
 <span class="org-builtin">export</span> home_ap
 <span class="org-builtin">export</span> work_ap
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org4561f12" class="outline-2">
-<h2 id="org4561f12">Code</h2>
-<div class="outline-text-2" id="text-org4561f12">
+<div id="outline-container-orgb1df45b" class="outline-2">
+<h2 id="orgb1df45b">Code</h2>
+<div class="outline-text-2" id="text-orgb1df45b">
 <p>
 This section tangles source code
 </p>
 </div>
-<div id="outline-container-org7c8beae" class="outline-3">
-<h3 id="org7c8beae">Handle global variables and exits</h3>
-<div class="outline-text-3" id="text-org7c8beae">
+<div id="outline-container-org422b991" class="outline-3">
+<h3 id="org422b991">Handle global variables and exits</h3>
+<div class="outline-text-3" id="text-org422b991">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Set clean variables before running script.</span>
-<span class="org-function-name">set_vars</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Set clean variables before running script.
+</span><span class="org-function-name">set_vars</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">Google's ip address (also used as DNS server)</span>
-    <span class="org-variable-name">google_ip</span>=<span class="org-string">"8.8.8.8"</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">Google's ip address (also used as DNS server)
+</span>    <span class="org-variable-name">google_ip</span>=<span class="org-string">"8.8.8.8"</span>
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">Google's domain name</span>
-    <span class="org-variable-name">google_dn</span>=<span class="org-string">"www.google.com"</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">Google's domain name
+</span>    <span class="org-variable-name">google_dn</span>=<span class="org-string">"www.google.com"</span>
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">our current IP</span>
-    <span class="org-keyword">if</span> <span class="org-negation-char">!</span> <span class="org-variable-name">ip_addr</span>=<span class="org-string">"$(hostname -I 2&gt;/dev/null)"</span>; <span class="org-keyword">then</span>
-        <span class="org-variable-name">ip_addr</span>=<span class="org-string">"$(hostname -i | awk '{print $(NF);}')"</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">our current IP
+</span>    <span class="org-keyword">if</span> command -v ip &gt;/dev/null 2&gt;&amp;1; <span class="org-keyword">then</span>
+        <span class="org-variable-name">ip_addr</span>=<span class="org-string">"$(ip addr \
+               | grep 'inet[^6]' \
+               | grep -v '127\(\.[[:digit:]]\+\)\{3\}' \
+               | grep -o '\([[:digit:]]\+\.\)\{3\}[[:digit:]]\+' \
+               | grep -v '255')"</span>
+    <span class="org-keyword">fi</span>
+    <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -z <span class="org-string">"${ip_addr}"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
+        <span class="org-keyword">if</span> <span class="org-negation-char">!</span> <span class="org-variable-name">ip_addr</span>=<span class="org-string">"$(hostname -I 2&gt;/dev/null)"</span>; <span class="org-keyword">then</span>
+            <span class="org-variable-name">ip_addr</span>=<span class="org-string">"$(hostname -i | awk '{print $(NF);}')"</span>
+        <span class="org-keyword">fi</span>
     <span class="org-keyword">fi</span>
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">Our current access point address</span>
-    <span class="org-variable-name">ap_addr</span>=<span class="org-string">"$(ip route show default \</span>
-<span class="org-string">            | grep -o "\([0-9]\{1,3\}\.\)\{3\}[0-9]\{1,3\}")"</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">Our current access point address
+</span>    <span class="org-variable-name">ap_addr</span>=<span class="org-string">"$(ip route show default \
+            | grep -o "\([0-9]\{1,3\}\.\)\{3\}[0-9]\{1,3\}")"</span>
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">State of network Code.</span>
-    <span class="org-variable-name">netstate</span>=0
+    <span class="org-comment-delimiter"># </span><span class="org-comment">State of network Code.
+</span>    <span class="org-variable-name">netstate</span>=0
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">@ work bit</span>
-    <span class="org-variable-name">work_net</span>=1
+    <span class="org-comment-delimiter"># </span><span class="org-comment">@ work bit
+</span>    <span class="org-variable-name">work_net</span>=1
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">@ home bit</span>
-    <span class="org-variable-name">home_net</span>=2
+    <span class="org-comment-delimiter"># </span><span class="org-comment">@ home bit
+</span>    <span class="org-variable-name">home_net</span>=2
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">@ Intranet bit</span>
-    <span class="org-variable-name">intranet</span>=4
+    <span class="org-comment-delimiter"># </span><span class="org-comment">@ Intranet bit
+</span>    <span class="org-variable-name">intranet</span>=4
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">@ Internet bit</span>
-    <span class="org-variable-name">internet</span>=8
+    <span class="org-comment-delimiter"># </span><span class="org-comment">@ Internet bit
+</span>    <span class="org-variable-name">internet</span>=8
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">@ DNS bit</span>
-    <span class="org-variable-name">googledn</span>=16
+    <span class="org-comment-delimiter"># </span><span class="org-comment">@ DNS bit
+</span>    <span class="org-variable-name">googledn</span>=16
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-<span class="org-comment-delimiter"># </span><span class="org-comment">Unsetset local variables to clean the environment.</span>
-<span class="org-function-name">unset_vars</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<span class="org-comment-delimiter"># </span><span class="org-comment">Unsetset local variables to clean the environment.
+</span><span class="org-function-name">unset_vars</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-builtin">unset</span> netstate
     <span class="org-builtin">unset</span> ip_addr
     <span class="org-builtin">unset</span> ap_addr
@@ -173,37 +182,36 @@ This section tangles source code
     <span class="org-builtin">unset</span> work_net
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-<span class="org-comment-delimiter"># </span><span class="org-comment">Clean environment and exit optionally with an exit error code</span>
-<span class="org-function-name">clean_exit</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<span class="org-comment-delimiter"># </span><span class="org-comment">Clean environment and exit optionally with an exit error code
+</span><span class="org-function-name">clean_exit</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     unset_vars
     <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -n <span class="org-string">"${1}"</span> <span class="org-rainbow-delimiters-depth-2">]</span> &amp;&amp; <span class="org-rainbow-delimiters-depth-2">[</span> <span class="org-string">"${1}"</span> -ne <span class="org-string">"0"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
         <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -n <span class="org-string">"${2}"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
-            <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059</span>
-            printf <span class="org-string">"${2}\n"</span> &gt;&amp;2
+            <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059
+</span>            printf <span class="org-string">"${2}\n"</span> &gt;&amp;2
         <span class="org-keyword">fi</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2086</span>
-        <span class="org-keyword">exit</span> $<span class="org-rainbow-delimiters-depth-2">{</span><span class="org-variable-name">1</span><span class="org-rainbow-delimiters-depth-2">}</span>
+        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2086
+</span>        <span class="org-keyword">exit</span> $<span class="org-rainbow-delimiters-depth-2">{</span><span class="org-variable-name">1</span><span class="org-rainbow-delimiters-depth-2">}</span>
     <span class="org-keyword">fi</span>
     <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -n <span class="org-string">"${2}"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059</span>
-        printf <span class="org-string">"${2}\n"</span>
+        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059
+</span>        printf <span class="org-string">"${2}\n"</span>
     <span class="org-keyword">fi</span>
     <span class="org-keyword">exit</span> 0
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgc4cc047" class="outline-3">
-<h3 id="orgc4cc047">Identify intranet</h3>
-<div class="outline-text-3" id="text-orgc4cc047">
+<div id="outline-container-orgf73c4ed" class="outline-3">
+<h3 id="orgf73c4ed">Identify intranet</h3>
+<div class="outline-text-3" id="text-orgf73c4ed">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Are we at home?</span>
-<span class="org-function-name">at_home</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
-    <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2154</span>
-    <span class="org-keyword">for</span> ap<span class="org-keyword"> in</span> $<span class="org-rainbow-delimiters-depth-2">{</span><span class="org-variable-name">home_ap</span><span class="org-rainbow-delimiters-depth-2">}</span>; <span class="org-keyword">do</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Are we at home?
+</span><span class="org-function-name">at_home</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2154
+</span>    <span class="org-keyword">for</span> ap<span class="org-keyword"> in</span> $<span class="org-rainbow-delimiters-depth-2">{</span><span class="org-variable-name">home_ap</span><span class="org-rainbow-delimiters-depth-2">}</span>; <span class="org-keyword">do</span>
         <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> <span class="org-string">"${ap}"</span> = <span class="org-string">"${ap_addr}"</span>  <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
             <span class="org-variable-name">netstate</span>=$<span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>netstate | home_net<span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span>
             <span class="org-keyword">break</span>
@@ -211,24 +219,23 @@ This section tangles source code
     <span class="org-keyword">done</span>
     <span class="org-builtin">unset</span> ap
 <span class="org-rainbow-delimiters-depth-1">}</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org203ed8d" class="outline-3">
-<h3 id="org203ed8d">ping</h3>
-<div class="outline-text-3" id="text-org203ed8d">
+<div id="outline-container-orgaf2d6a0" class="outline-3">
+<h3 id="orgaf2d6a0">ping</h3>
+<div class="outline-text-3" id="text-orgaf2d6a0">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Ping a target</span>
-<span class="org-comment-delimiter">#</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Send a quiet ping to a target, wait for a reply for 2 seconcs.</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Args:</span>
-<span class="org-comment-delimiter">#    </span><span class="org-comment">$1: target to ping</span>
-<span class="org-comment-delimiter">#</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Returns:</span>
-<span class="org-comment-delimiter">#    </span><span class="org-comment">exit code fom ping trial</span>
-<span class="org-function-name">ping_target</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Ping a target
+</span><span class="org-comment-delimiter">#</span><span class="org-comment">
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Send a quiet ping to a target, wait for a reply for 2 seconcs.
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Args:
+</span><span class="org-comment-delimiter">#    </span><span class="org-comment">$1: target to ping
+</span><span class="org-comment-delimiter">#</span><span class="org-comment">
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Returns:
+</span><span class="org-comment-delimiter">#    </span><span class="org-comment">exit code fom ping trial
+</span><span class="org-function-name">ping_target</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -z <span class="org-string">"${1}"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
         <span class="org-keyword">return</span> 1
     <span class="org-keyword">fi</span>
@@ -236,12 +243,12 @@ This section tangles source code
     <span class="org-keyword">return</span> $<span class="org-variable-name">?</span>
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-<span class="org-comment-delimiter"># </span><span class="org-comment">Check if various targets can be pinged.</span>
-<span class="org-comment-delimiter">#</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Set netstate based on replies from various targets.</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Args:</span>
-<span class="org-comment-delimiter">#    </span><span class="org-comment">$1: Proxy details.</span>
-<span class="org-function-name">check_ping</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<span class="org-comment-delimiter"># </span><span class="org-comment">Check if various targets can be pinged.
+</span><span class="org-comment-delimiter">#</span><span class="org-comment">
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Set netstate based on replies from various targets.
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Args:
+</span><span class="org-comment-delimiter">#    </span><span class="org-comment">$1: Proxy details.
+</span><span class="org-function-name">check_ping</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-keyword">for</span> line<span class="org-keyword"> in</span> $<span class="org-variable-name">1</span>; <span class="org-keyword">do</span>
         extract_key <span class="org-string">"${line}"</span>
     <span class="org-keyword">done</span>
@@ -250,23 +257,23 @@ This section tangles source code
         clean_exit 1
     <span class="org-keyword">fi</span>
     <span class="org-keyword">if</span> ping_target <span class="org-string">"${google_dn}"</span>; <span class="org-keyword">then</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">Google's domain name can be resolved and pinged.</span>
-        <span class="org-variable-name">netstate</span>=$<span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>netstate | googledn | internet<span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span>
+        <span class="org-comment-delimiter"># </span><span class="org-comment">Google's domain name can be resolved and pinged.
+</span>        <span class="org-variable-name">netstate</span>=$<span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>netstate | googledn | internet<span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span>
     <span class="org-keyword">elif</span> ping_target <span class="org-string">"${google_ip}"</span>; <span class="org-keyword">then</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">can't resolve dns, but Google's ip can be pingged.</span>
-        <span class="org-variable-name">netstate</span>=$<span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>netstate | internet<span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span>
+        <span class="org-comment-delimiter"># </span><span class="org-comment">can't resolve dns, but Google's ip can be pingged.
+</span>        <span class="org-variable-name">netstate</span>=$<span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>netstate | internet<span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span>
     <span class="org-keyword">fi</span>
     <span class="org-keyword">if</span> ping_target <span class="org-string">"${ap_addr}"</span>; <span class="org-keyword">then</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">can't reach google, but access-point is still reachable</span>
-        <span class="org-variable-name">netstate</span>=$<span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>netstate | intranet<span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span>
+        <span class="org-comment-delimiter"># </span><span class="org-comment">can't reach google, but access-point is still reachable
+</span>        <span class="org-variable-name">netstate</span>=$<span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>netstate | intranet<span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span>
     <span class="org-keyword">fi</span>
     <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> <span class="org-negation-char">!</span> $<span class="org-rainbow-delimiters-depth-3">(</span><span class="org-rainbow-delimiters-depth-4">(</span>netstate &amp; home_net<span class="org-rainbow-delimiters-depth-4">)</span><span class="org-rainbow-delimiters-depth-3">)</span> = $<span class="org-variable-name">home_net</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">!@ HOME</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2154</span>
-        <span class="org-keyword">for</span> ap<span class="org-keyword"> in</span> $<span class="org-rainbow-delimiters-depth-2">{</span><span class="org-variable-name">work_ap</span><span class="org-rainbow-delimiters-depth-2">}</span>; <span class="org-keyword">do</span>
+        <span class="org-comment-delimiter"># </span><span class="org-comment">!@ HOME
+</span>        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2154
+</span>        <span class="org-keyword">for</span> ap<span class="org-keyword"> in</span> $<span class="org-rainbow-delimiters-depth-2">{</span><span class="org-variable-name">work_ap</span><span class="org-rainbow-delimiters-depth-2">}</span>; <span class="org-keyword">do</span>
             <span class="org-keyword">if</span> ping_target <span class="org-string">"${ap}"</span>; <span class="org-keyword">then</span>
-                <span class="org-comment-delimiter"># </span><span class="org-comment">@ work</span>
-                <span class="org-variable-name">netstate</span>=$<span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>netstate | work_net<span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span>
+                <span class="org-comment-delimiter"># </span><span class="org-comment">@ work
+</span>                <span class="org-variable-name">netstate</span>=$<span class="org-rainbow-delimiters-depth-2">(</span><span class="org-rainbow-delimiters-depth-3">(</span>netstate | work_net<span class="org-rainbow-delimiters-depth-3">)</span><span class="org-rainbow-delimiters-depth-2">)</span>
                 <span class="org-keyword">break</span>
             <span class="org-keyword">fi</span>
         <span class="org-keyword">done</span>
@@ -274,16 +281,15 @@ This section tangles source code
     <span class="org-builtin">unset</span> ap
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org13b9208" class="outline-3">
-<h3 id="org13b9208">Main routine call</h3>
-<div class="outline-text-3" id="text-org13b9208">
+<div id="outline-container-org01080d8" class="outline-3">
+<h3 id="org01080d8">Main routine call</h3>
+<div class="outline-text-3" id="text-org01080d8">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-function-name">main</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<pre class="src src-sh"><code><span class="org-function-name">main</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     set_vars
     at_home
     check_ping <span class="org-string">"$@"</span>
@@ -292,7 +298,7 @@ This section tangles source code
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
 main <span class="org-string">"$@"</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
@@ -300,7 +306,7 @@ main <span class="org-string">"$@"</span>
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: Pradyumna Paranjape</p>
-<p class="date">Created: Thu, 2024-07-18 10:40+0530</p>
+<p class="date">Created: Thu, 2026-12-10 19:26+0530</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

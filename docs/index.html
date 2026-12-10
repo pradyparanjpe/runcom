@@ -3,18 +3,22 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- Thu, 2024-07-18 10:40+0530 -->
+<!-- Thu, 2026-12-10 19:26+0530 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Prady runcom</title>
 <meta name="author" content="Pradyumna Paranjape" />
 <meta name="generator" content="Org Mode" />
-<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/htmlize.css"/>
-<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/htmlize.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/code-copy.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/search.css"/>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/lib/js/jquery.stickytableheaders.min.js"></script>
-<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/vendor/stickytableheaders/jquery.stickytableheaders.min.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/search.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/code-copy.js"></script>
 </head>
 <body>
 <div id="content" class="content">
@@ -23,39 +27,37 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org7a5edca">Prady_runcom</a>
+<li><a href="#org34e4b65">Prady_runcom</a>
 <ul>
-<li><a href="#org12785d7">What&rsquo;s this?</a></li>
-<li><a href="#org61a4447">Will you be able to set this up?</a></li>
+<li><a href="#orgf4c3a8e">What&rsquo;s this?</a></li>
+<li><a href="#orgcc3e3dd">Will you be able to set this up?</a></li>
 </ul>
 </li>
-<li><a href="#orgb2a7a3a">Copyright/License Header</a></li>
-<li><a href="#org96bddb7">Structure</a>
+<li><a href="#orge61c207">Copyright/License Header</a></li>
+<li><a href="#orgecdbe44">Structure</a>
 <ul>
 <li><a href="#unstow">Unsubscription from configuration</a></li>
-<li><a href="#org18628fb">Load order</a></li>
+<li><a href="#org89a4946">Load order</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-
-<div id="outline-container-org7a5edca" class="outline-2">
-<h2 id="org7a5edca">Prady_runcom</h2>
-<div class="outline-text-2" id="text-org7a5edca">
+<div id="outline-container-org34e4b65" class="outline-2">
+<h2 id="org34e4b65">Prady_runcom</h2>
+<div class="outline-text-2" id="text-org34e4b65">
 </div>
-<div id="outline-container-org12785d7" class="outline-3">
-<h3 id="org12785d7">What&rsquo;s this?</h3>
-<div class="outline-text-3" id="text-org12785d7">
+<div id="outline-container-orgf4c3a8e" class="outline-3">
+<h3 id="orgf4c3a8e">What&rsquo;s this?</h3>
+<div class="outline-text-3" id="text-orgf4c3a8e">
 <ul class="org-ul">
 <li>A compilation of <a href="https://dotfiles.github.io/">dotfiles</a>: default variables, custom functions, aliases.</li>
 <li><b>My</b> configuration backup, &ldquo;<a href="https://git-scm.com/docs/git-push">push</a>&rdquo;ed to work as a template for yours.</li>
 </ul>
 </div>
-
-<div id="outline-container-org631511f" class="outline-4">
-<h4 id="org631511f">Aim</h4>
-<div class="outline-text-4" id="text-org631511f">
+<div id="outline-container-orgc420baa" class="outline-4">
+<h4 id="orgc420baa">Aim</h4>
+<div class="outline-text-4" id="text-orgc420baa">
 <ul class="org-ul">
 <li>Synchronization across-machines (hence, git)</li>
 <li>Modular (hence, not a single file)</li>
@@ -65,25 +67,23 @@
 </ul>
 </div>
 </div>
-
-<div id="outline-container-org8b4b00a" class="outline-4">
-<h4 id="org8b4b00a">Non-aim</h4>
-<div class="outline-text-4" id="text-org8b4b00a">
+<div id="outline-container-orga27cc2b" class="outline-4">
+<h4 id="orga27cc2b">Non-aim</h4>
+<div class="outline-text-4" id="text-orga27cc2b">
 <ul class="org-ul">
 <li>Ease</li>
 </ul>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org61a4447" class="outline-3">
-<h3 id="org61a4447">Will you be able to set this up?</h3>
-<div class="outline-text-3" id="text-org61a4447">
+<div id="outline-container-orgcc3e3dd" class="outline-3">
+<h3 id="orgcc3e3dd">Will you be able to set this up?</h3>
+<div class="outline-text-3" id="text-orgcc3e3dd">
 <p>
-Probably <a href="setup.html#org6d015eb"><b>NOT</b></a>.
+Probably <a href="setup.html#org40eb9f0"><b>NOT</b></a>.
 If you insist, check <a href="setup.html">setup</a> instructions.
 </p>
-<div class="important" id="org7d934a4">
+<div class="important" id="org3970840">
 <p>
 Read till the end before you decide to set this up.
 </p>
@@ -92,10 +92,9 @@ Read till the end before you decide to set this up.
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgb2a7a3a" class="outline-2">
-<h2 id="orgb2a7a3a">Copyright/License Header</h2>
-<div class="outline-text-2" id="text-orgb2a7a3a">
+<div id="outline-container-orge61c207" class="outline-2">
+<h2 id="orge61c207">Copyright/License Header</h2>
+<div class="outline-text-2" id="text-orge61c207">
 <p>
 Copyright © 2020-2024 Pradyumna Paranjape
 </p>
@@ -124,15 +123,14 @@ along with Prady_runcom.  If not, see <a href="https://www.gnu.org/licenses/">ht
 </p>
 </div>
 </div>
-
-<div id="outline-container-org96bddb7" class="outline-2">
-<h2 id="org96bddb7">Structure</h2>
-<div class="outline-text-2" id="text-org96bddb7">
+<div id="outline-container-orgecdbe44" class="outline-2">
+<h2 id="orgecdbe44">Structure</h2>
+<div class="outline-text-2" id="text-orgecdbe44">
 <p>
 Following files are recognised for configuration.
-We shall try to comply with POSIX as much as possible even in files marked &rsquo;no&rsquo; In (table <a href="#orgc8affa0">1</a>).
+We shall try to comply with POSIX as much as possible even in files marked &rsquo;no&rsquo; In (table <a href="#org0055813">1</a>).
 </p>
-<table id="orgc8affa0" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+<table id="org0055813" border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 <caption class="t-above"><span class="table-number">Table 1:</span> <b>RUNCOM-declared files/directories</b>. Column named &rsquo;POSIX&rsquo; indicates if the file or contents of the directory are strictly POSIX compliant; <del>root</del> = &rsquo;managed by root&rsquo;.</caption>
 
 <colgroup>
@@ -280,7 +278,6 @@ We shall try to comply with POSIX as much as possible even in files marked &rsqu
 </tbody>
 </table>
 </div>
-
 <div id="outline-container-unstow" class="outline-3">
 <h3 id="unstow">Unsubscription from configuration</h3>
 <div class="outline-text-3" id="text-unstow">
@@ -290,14 +287,14 @@ Directories in <code>${RUNCOMDIR}/dotfiles/</code> are made as regular directori
 User-specific local and privately version-controlled configuration can be safely stowed inside these sub-directories with non-conflicting names.
 Some config files may be <a href="https://www.gnu.org/software/stow/manual/html_node/Ignore-Lists.html">ignored</a> from such symlinking by placing a <code>.stow-local-ignore</code> in the <code>dotfiles</code>.
 </p>
-<div class="warning" id="orgc8ef8dd">
+<div class="warning" id="org7ee1db0">
 <p>
 Do not ignore the basic structure of runcom such as <code>.shrc</code>,  <code>.login</code>, <code>.profile</code>.
 </p>
 
 </div>
 
-<div class="tip" id="orgea84fe9">
+<div class="tip" id="org5540a6a">
 <p>
 User may safely ignore:
 </p>
@@ -319,40 +316,37 @@ Optionally, the user may provide their own version of the ignored file as a regu
 </p>
 </div>
 </div>
-
-<div id="outline-container-org18628fb" class="outline-3">
-<h3 id="org18628fb">Load order</h3>
-<div class="outline-text-3" id="text-org18628fb">
+<div id="outline-container-org89a4946" class="outline-3">
+<h3 id="org89a4946">Load order</h3>
+<div class="outline-text-3" id="text-org89a4946">
 <p>
 Files are executed in the following order.
 </p>
 </div>
-<div id="outline-container-orgb7c1077" class="outline-4">
-<h4 id="orgb7c1077">Bash</h4>
-<div class="outline-text-4" id="text-orgb7c1077">
+<div id="outline-container-org32404b4" class="outline-4">
+<h4 id="org32404b4">Bash</h4>
+<div class="outline-text-4" id="text-org32404b4">
 </div>
 <ul class="org-ul">
-<li><a id="org49c832e"></a>Interactive Login<br />
-<div class="outline-text-5" id="text-org49c832e">
+<li><a id="org2995fe6"></a>Interactive Login<br />
+<div class="outline-text-5" id="text-org2995fe6">
 <ul class="org-ul">
-<li><a href="#orge188fc9">/etc/profile</a></li>
-<li><a href="#orgf852164">~/.bash_profile</a></li>
+<li><a href="#org53f0f86">/etc/profile</a></li>
+<li><a href="#org548a97f">~/.bash_profile</a></li>
 </ul>
 </div>
 </li>
-
-<li><a id="orgf852164"></a>~/.bash_profile<br />
-<div class="outline-text-5" id="text-orgf852164">
+<li><a id="org548a97f"></a>~/.bash_profile<br />
+<div class="outline-text-5" id="text-org548a97f">
 <ul class="org-ul">
 <li><a href="#profile">~/.profile</a></li>
-<li><a href="#org4a9c44f">~/.bashrc</a></li>
-<li><a href="#orged658dd">~/.bash_login</a></li>
+<li><a href="#orga661b69">~/.bashrc</a></li>
+<li><a href="#orgc76caee">~/.bash_login</a></li>
 </ul>
 </div>
 </li>
-
-<li><a id="orgc310280"></a>/etc/bash.bashrc<br />
-<div class="outline-text-5" id="text-orgc310280">
+<li><a id="org1ca7546"></a>/etc/bash.bashrc<br />
+<div class="outline-text-5" id="text-org1ca7546">
 <ul class="org-ul">
 <li><a href="file:///usr/share/bash-completion/bash_completion">file:///usr/share/bash-completion/bash_completion</a>
 <ul class="org-ul">
@@ -361,34 +355,29 @@ Files are executed in the following order.
 </ul>
 </div>
 </li>
-
-<li><a id="orged658dd"></a>~/.bash_login<br />
+<li><a id="orgc76caee"></a>~/.bash_login<br />
 <ul class="org-ul">
-<li><a id="org54cdfe4"></a><a href="#login">~/.login</a><br /></li>
+<li><a id="org63e4b2c"></a><a href="#login">~/.login</a><br /></li>
 </ul>
 </li>
-
-
-<li><a id="org2ac58af"></a>Interactive shell NOT login<br />
-<div class="outline-text-5" id="text-org2ac58af">
+<li><a id="orgb7121e0"></a>Interactive shell NOT login<br />
+<div class="outline-text-5" id="text-orgb7121e0">
 <ul class="org-ul">
-<li><a href="#org4a9c44f">~/.bashrc</a></li>
+<li><a href="#orga661b69">~/.bashrc</a></li>
 </ul>
 </div>
 </li>
-
-<li><a id="org4a9c44f"></a>~/.bashrc<br />
-<div class="outline-text-5" id="text-org4a9c44f">
+<li><a id="orga661b69"></a>~/.bashrc<br />
+<div class="outline-text-5" id="text-orga661b69">
 <ul class="org-ul">
 <li><a href="#shrc">~/.shrc</a></li>
 </ul>
 </div>
 </li>
-
-<li><a id="org6b0f3ea"></a>At logout<br />
+<li><a id="orgdfec348"></a>At logout<br />
 <ul class="org-ul">
-<li><a id="org7c30f90"></a>~/.bash_logout<br />
-<div class="outline-text-6" id="text-org7c30f90">
+<li><a id="org70090d9"></a>~/.bash_logout<br />
+<div class="outline-text-6" id="text-org70090d9">
 <ul class="org-ul">
 <li><a href="#logout">~/.logout</a></li>
 </ul>
@@ -398,89 +387,80 @@ Files are executed in the following order.
 </li>
 </ul>
 </div>
-
-<div id="outline-container-org9fa21c0" class="outline-4">
-<h4 id="org9fa21c0">Zsh</h4>
-<div class="outline-text-4" id="text-org9fa21c0">
+<div id="outline-container-orgb0e3cb3" class="outline-4">
+<h4 id="orgb0e3cb3">Zsh</h4>
+<div class="outline-text-4" id="text-orgb0e3cb3">
 </div>
 <ul class="org-ul">
-<li><a id="orgefa84c5"></a>Interactive login<br />
-<div class="outline-text-5" id="text-orgefa84c5">
+<li><a id="org1378ac5"></a>Interactive login<br />
+<div class="outline-text-5" id="text-org1378ac5">
 <ul class="org-ul">
 <li><a href="file:///etc/zsh/zshenv">file:///etc/zsh/zshenv</a></li>
-<li><a href="#org521f83a">~/.zshenv</a></li>
-<li><a href="#org9b0dd8e">/etc/zsh/zprofile</a></li>
-<li><a href="#orgd7d5a28">~/.zprofile</a></li>
+<li><a href="#org072e630">~/.zshenv</a></li>
+<li><a href="#org9293879">/etc/zsh/zprofile</a></li>
+<li><a href="#org45d8144">~/.zprofile</a></li>
 <li><a href="file:///etc/zsh/zshrc">file:///etc/zsh/zshrc</a></li>
-<li><a href="#orgdbaae22">~/.zshrc</a></li>
+<li><a href="#org47fb621">~/.zshrc</a></li>
 <li><a href="file:///etc/zsh/zlogin">file:///etc/zsh/zlogin</a></li>
-<li><a href="#org9b8311a">~/.zlogin</a></li>
+<li><a href="#org5095ddf">~/.zlogin</a></li>
 </ul>
 </div>
 </li>
-
-<li><a id="org9b0dd8e"></a>/etc/zsh/zprofile<br />
-<div class="outline-text-5" id="text-org9b0dd8e">
+<li><a id="org9293879"></a>/etc/zsh/zprofile<br />
+<div class="outline-text-5" id="text-org9293879">
 <ul class="org-ul">
-<li><a href="#orge188fc9">/etc/profile</a></li>
+<li><a href="#org53f0f86">/etc/profile</a></li>
 </ul>
 </div>
 </li>
-
-<li><a id="orgd7d5a28"></a>~/.zprofile<br />
-<div class="outline-text-5" id="text-orgd7d5a28">
+<li><a id="org45d8144"></a>~/.zprofile<br />
+<div class="outline-text-5" id="text-org45d8144">
 <ul class="org-ul">
 <li><a href="#profile">~/.profile</a></li>
 </ul>
 </div>
 </li>
-
-<li><a id="orgc1c13a5"></a>Interactive shell NOT login<br />
-<div class="outline-text-5" id="text-orgc1c13a5">
+<li><a id="org446aaf5"></a>Interactive shell NOT login<br />
+<div class="outline-text-5" id="text-org446aaf5">
 <ul class="org-ul">
 <li><a href="file:///etc/zsh/zshenv">file:///etc/zsh/zshenv</a></li>
-<li><a href="#org521f83a">~/.zshenv</a></li>
+<li><a href="#org072e630">~/.zshenv</a></li>
 <li><a href="file:///etc/zsh/zshrc">file:///etc/zsh/zshrc</a></li>
-<li><a href="#orgdbaae22">~/.zshrc</a></li>
+<li><a href="#org47fb621">~/.zshrc</a></li>
 </ul>
 </div>
 </li>
-
-<li><a id="orgdbaae22"></a>~/.zshrc<br />
-<div class="outline-text-5" id="text-orgdbaae22">
+<li><a id="org47fb621"></a>~/.zshrc<br />
+<div class="outline-text-5" id="text-org47fb621">
 <ul class="org-ul">
 <li><a href="#shrc">~/.shrc</a></li>
 </ul>
 </div>
 </li>
-
-<li><a id="org521f83a"></a>~/.zshenv<br />
-<div class="outline-text-5" id="text-org521f83a">
+<li><a id="org072e630"></a>~/.zshenv<br />
+<div class="outline-text-5" id="text-org072e630">
 <ul class="org-ul">
 <li><a href="file://~/.zshenv.d/">file://~/.zshenv.d/</a>*</li>
 </ul>
 </div>
 </li>
-
-<li><a id="org9b8311a"></a>~/.zlogin<br />
-<div class="outline-text-5" id="text-org9b8311a">
+<li><a id="org5095ddf"></a>~/.zlogin<br />
+<div class="outline-text-5" id="text-org5095ddf">
 <ul class="org-ul">
 <li><a href="#login">~/.login</a></li>
 </ul>
 </div>
 </li>
-
-<li><a id="org8fbc180"></a>At logout<br />
-<div class="outline-text-5" id="text-org8fbc180">
+<li><a id="org81ead4c"></a>At logout<br />
+<div class="outline-text-5" id="text-org81ead4c">
 <ul class="org-ul">
-<li><a href="#org8368587">~/.zlogout</a></li>
+<li><a href="#org20095b0">~/.zlogout</a></li>
 <li><a href="file:///etc/zsh/logout">file:///etc/zsh/logout</a></li>
 </ul>
 </div>
 </li>
-
-<li><a id="org8368587"></a>~/.zlogout<br />
-<div class="outline-text-5" id="text-org8368587">
+<li><a id="org20095b0"></a>~/.zlogout<br />
+<div class="outline-text-5" id="text-org20095b0">
 <ul class="org-ul">
 <li><a href="#logout">~/.logout</a></li>
 </ul>
@@ -488,20 +468,18 @@ Files are executed in the following order.
 </li>
 </ul>
 </div>
-
-<div id="outline-container-org0b98f62" class="outline-4">
-<h4 id="org0b98f62">Common</h4>
-<div class="outline-text-4" id="text-org0b98f62">
+<div id="outline-container-org61521d0" class="outline-4">
+<h4 id="org61521d0">Common</h4>
+<div class="outline-text-4" id="text-org61521d0">
 </div>
 <ul class="org-ul">
-<li><a id="orge188fc9"></a>/etc/profile<br />
-<div class="outline-text-5" id="text-orge188fc9">
+<li><a id="org53f0f86"></a>/etc/profile<br />
+<div class="outline-text-5" id="text-org53f0f86">
 <ul class="org-ul">
 <li><a href="file:///etc/profile.d/">file:///etc/profile.d/</a>*.sh</li>
 </ul>
 </div>
 </li>
-
 <li><a id="profile"></a><a href="profile.html">~/.profile</a><br />
 <div class="outline-text-5" id="text-profile">
 <ul class="org-ul">
@@ -509,7 +487,6 @@ Files are executed in the following order.
 </ul>
 </div>
 </li>
-
 <li><a id="shrc"></a><a href="shrc.html">~/.shrc</a><br />
 <div class="outline-text-5" id="text-shrc">
 <ul class="org-ul">
@@ -517,16 +494,16 @@ Files are executed in the following order.
 </ul>
 </div>
 </li>
-<li><a id="login"></a><a href="login-out.html#orgf286327">~/.login.d</a><br />
+<li><a id="login"></a><a href="login-out.html#org0af4a25">~/.login.d</a><br />
 <div class="outline-text-5" id="text-login">
 <ul class="org-ul">
 <li><a href="file://~/.login.d">file://~/.login.d</a>/*</li>
-<li><a href="login-out.html#orgde2e7e2">DE/WM Launchers</a></li>
+<li><a href="login-out.html#orgd3af86e">DE/WM Launchers</a></li>
 <li><a href="file://~/.login.d/ui.d">file://~/.login.d/ui.d</a>/*</li>
 </ul>
 </div>
 </li>
-<li><a id="logout"></a><a href="login-out.html#org6bad7d2">~/.logout.d</a><br />
+<li><a id="logout"></a><a href="login-out.html#orgbaa1fbd">~/.logout.d</a><br />
 <div class="outline-text-5" id="text-logout">
 <ul class="org-ul">
 <li><a href="file://~/.logout.d">file://~/.logout.d</a>/*</li>
@@ -540,7 +517,7 @@ Files are executed in the following order.
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: Pradyumna Paranjape</p>
-<p class="date">Created: Thu, 2024-07-18 10:40+0530</p>
+<p class="date">Created: Thu, 2026-12-10 19:26+0530</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
