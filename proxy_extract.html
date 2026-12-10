@@ -3,18 +3,22 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- Thu, 2024-07-18 10:40+0530 -->
+<!-- Thu, 2026-12-10 19:26+0530 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Proxy_extract - extract proxy authentication from password store</title>
 <meta name="author" content="Pradyumna Paranjape" />
 <meta name="generator" content="Org Mode" />
-<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/htmlize.css"/>
-<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/htmlize.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/code-copy.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/search.css"/>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/lib/js/jquery.stickytableheaders.min.js"></script>
-<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/vendor/stickytableheaders/jquery.stickytableheaders.min.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/search.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/code-copy.js"></script>
 </head>
 <body>
 <div id="content" class="content">
@@ -23,29 +27,28 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8f70ba3">Description</a>
+<li><a href="#org134fa1d">Description</a>
 <ul>
-<li><a href="#orgf3db21f">plain password</a></li>
-<li><a href="#orgd9b5e46">multi-field</a></li>
+<li><a href="#orgef59c54">plain password</a></li>
+<li><a href="#org6907e36">multi-field</a></li>
 </ul>
 </li>
-<li><a href="#org64872d9">Code</a>
+<li><a href="#org391045d">Code</a>
 <ul>
-<li><a href="#org51cd49a">Check availability</a></li>
-<li><a href="#orgc70d096">Handle global variables and exits</a></li>
-<li><a href="#orgc741936">Parse command</a></li>
-<li><a href="#org9f11f0f">Extractor</a></li>
-<li><a href="#org3bdaa0e">Compiler</a></li>
-<li><a href="#orgdbd4f0a">Main routine call</a></li>
+<li><a href="#org4fa1c81">Check availability</a></li>
+<li><a href="#org13209f3">Handle global variables and exits</a></li>
+<li><a href="#orga71373a">Parse command</a></li>
+<li><a href="#org0d84904">Extractor</a></li>
+<li><a href="#org4bd943d">Compiler</a></li>
+<li><a href="#org0d6d82f">Main routine call</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-
-<div id="outline-container-org8f70ba3" class="outline-2">
-<h2 id="org8f70ba3">Description</h2>
-<div class="outline-text-2" id="text-org8f70ba3">
+<div id="outline-container-org134fa1d" class="outline-2">
+<h2 id="org134fa1d">Description</h2>
+<div class="outline-text-2" id="text-org134fa1d">
 <ul class="org-ul">
 <li>This script is automatically called by <code>bin/proxy_send.sh</code>.</li>
 <li><p>
@@ -53,7 +56,7 @@ This may be used in <code>${XDG_CONFIG_HOME:-${HOME}/.config}/pvt.d/.proxyrc</co
 to extract proxy settings from the password store.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-variable-name">all_proxy</span>=<span class="org-string">"$(${RUNCOMDIR}/bin/proxy_extract.sh)"</span>
+<pre class="src src-sh"><code><span class="org-variable-name">all_proxy</span>=<span class="org-string">"$(${RUNCOMDIR}/bin/proxy_extract.sh)"</span>
 <span class="org-variable-name">http_proxy</span>=<span class="org-string">"${all_proxy}"</span>
 <span class="org-variable-name">https_proxy</span>=<span class="org-string">"${all_proxy}"</span>
 <span class="org-variable-name">ftp_proxy</span>=<span class="org-string">"${all_proxy}"</span>
@@ -64,7 +67,7 @@ to extract proxy settings from the password store.
 <span class="org-builtin">export</span> https_proxy
 <span class="org-builtin">export</span> ftp_proxy
 <span class="org-builtin">export</span> ftps_proxy
-</pre>
+</code></pre>
 </div>
 
 <ul class="org-ul">
@@ -77,17 +80,17 @@ to extract proxy settings from the password store.
 <i>pass-name</i> can be declared by adding following lines to
 <code>${XDG_CONFIG_HOME:-${HOME/.config}/(pvt|local).d/.&lt;some_name&gt;rc</code>
 </p>
-<div class="seealso" id="org2a10374">
+<div class="seealso" id="org55cc1ec">
 <ul class="org-ul">
-<li><a href="setup.html#orgfc63cf2">Personalization</a></li>
+<li><a href="setup.html#org5cad682">Personalization</a></li>
 </ul>
 
 </div>
 
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-variable-name">proxy_auth</span>=<span class="org-string">"office/proxy_server.example.com/best_employee"</span>
+<pre class="src src-sh"><code><span class="org-variable-name">proxy_auth</span>=<span class="org-string">"office/proxy_server.example.com/best_employee"</span>
 <span class="org-builtin">export</span> proxy_auth
-</pre>
+</code></pre>
 </div></li>
 </ul></li>
 
@@ -95,24 +98,22 @@ to extract proxy settings from the password store.
 </ul></li>
 </ul>
 </div>
-
-<div id="outline-container-orgf3db21f" class="outline-3">
-<h3 id="orgf3db21f">plain password</h3>
-<div class="outline-text-3" id="text-orgf3db21f">
+<div id="outline-container-orgef59c54" class="outline-3">
+<h3 id="orgef59c54">plain password</h3>
+<div class="outline-text-3" id="text-orgef59c54">
 <p>
 Password store stores just the &lt;password&gt;.
 &lt;password&gt; may be stored in password manager using a command such as:
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">pass insert office/proxy_server.example.com/best_employee
-</pre>
+<pre class="src src-sh"><code>pass insert office/proxy_server.example.com/best_employee
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgd9b5e46" class="outline-3">
-<h3 id="orgd9b5e46">multi-field</h3>
-<div class="outline-text-3" id="text-orgd9b5e46">
+<div id="outline-container-org6907e36" class="outline-3">
+<h3 id="org6907e36">multi-field</h3>
+<div class="outline-text-3" id="text-org6907e36">
 <p>
 Information about <i>any</i> or <i>all</i> of following fields may be provided.
 </p>
@@ -122,40 +123,39 @@ Order is not strict.
 </p>
 
 <div class="org-src-container">
-<pre class="src src-yml">protocol: &lt;proxy protocol&gt;
+<pre class="src src-yml"><code>protocol: &lt;proxy protocol&gt;
 username: &lt;username in plain text&gt;
 password: &lt;password in plain text&gt;
 address: &lt;proxy server address&gt;
 port: &lt;proxy port&gt;
 
-</pre>
+</code></pre>
 </div>
 
 <p>
 Fields may be stored in password manager using a command such as:
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">pass insert -m office/proxy_server.example.com/best_employee
-</pre>
+<pre class="src src-sh"><code>pass insert -m office/proxy_server.example.com/best_employee
+</code></pre>
 </div></li>
 </ul>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org64872d9" class="outline-2">
-<h2 id="org64872d9">Code</h2>
-<div class="outline-text-2" id="text-org64872d9">
+<div id="outline-container-org391045d" class="outline-2">
+<h2 id="org391045d">Code</h2>
+<div class="outline-text-2" id="text-org391045d">
 <p>
 This section tangles the code (POSIX)
 </p>
 </div>
-<div id="outline-container-org51cd49a" class="outline-3">
-<h3 id="org51cd49a">Check availability</h3>
-<div class="outline-text-3" id="text-org51cd49a">
+<div id="outline-container-org4fa1c81" class="outline-3">
+<h3 id="org4fa1c81">Check availability</h3>
+<div class="outline-text-3" id="text-org4fa1c81">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Confirm that dependencies are available.</span>
-<span class="org-function-name">affirm_availability</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Confirm that dependencies are available.
+</span><span class="org-function-name">affirm_availability</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-keyword">for</span> _import<span class="org-keyword"> in</span> pass curl; <span class="org-keyword">do</span>
         <span class="org-keyword">if</span> <span class="org-negation-char">!</span> command -v <span class="org-string">"${_import}"</span> &gt;/dev/null 2&gt;&amp;1; <span class="org-keyword">then</span>
             <span class="org-builtin">unset</span> _import
@@ -165,22 +165,21 @@ This section tangles the code (POSIX)
     <span class="org-builtin">unset</span> _import
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgc70d096" class="outline-3">
-<h3 id="orgc70d096">Handle global variables and exits</h3>
-<div class="outline-text-3" id="text-orgc70d096">
+<div id="outline-container-org13209f3" class="outline-3">
+<h3 id="org13209f3">Handle global variables and exits</h3>
+<div class="outline-text-3" id="text-org13209f3">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Set clean variables before running script.</span>
-<span class="org-function-name">set_vars</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
-    <span class="org-comment-delimiter"># </span><span class="org-comment">send to clipboard</span>
-    <span class="org-variable-name">clip</span>=false
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Set clean variables before running script.
+</span><span class="org-function-name">set_vars</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">send to clipboard
+</span>    <span class="org-variable-name">clip</span>=false
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">compiled proxy header</span>
-    <span class="org-variable-name">proxy_header</span>=
+    <span class="org-comment-delimiter"># </span><span class="org-comment">compiled proxy header
+</span>    <span class="org-variable-name">proxy_header</span>=
 
     <span class="org-variable-name">pass_keys</span>=
     <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -z <span class="org-string">"${proxy_protocol}"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
@@ -192,28 +191,28 @@ This section tangles the code (POSIX)
     <span class="org-variable-name">proxy_host</span>=
     <span class="org-variable-name">proxy_port</span>=
 
-    <span class="org-comment-delimiter">#</span><span class="org-comment">help (usage)</span>
-    <span class="org-variable-name">usage</span>=<span class="org-string">"</span>
-<span class="org-string">    usage: ${0} -h</span>
-<span class="org-string">    usage: ${0} --help</span>
-<span class="org-string">    usage: ${0}</span>
-<span class="org-string">"</span>
-    <span class="org-comment-delimiter">#</span><span class="org-comment">help (detailed)</span>
-    <span class="org-variable-name">help_msg</span>=<span class="org-string">"${usage}</span>
+    <span class="org-comment-delimiter">#</span><span class="org-comment">help (usage)
+</span>    <span class="org-variable-name">usage</span>=<span class="org-string">"
+    usage: ${0} -h
+    usage: ${0} --help
+    usage: ${0}
+"</span>
+    <span class="org-comment-delimiter">#</span><span class="org-comment">help (detailed)
+</span>    <span class="org-variable-name">help_msg</span>=<span class="org-string">"${usage}
 
-<span class="org-string">    DESCRIPTION:</span>
-<span class="org-string">      extract proxy authentication from password store</span>
+    DESCRIPTION:
+      extract proxy authentication from password store
 
 
-<span class="org-string">    Optional Arguments:</span>
-<span class="org-string">      -h\tprint usage message and exit</span>
-<span class="org-string">      --help\tprint this help message and exit</span>
-<span class="org-string">      -c|--clip\tCopy to clipboard</span>
-<span class="org-string">"</span>
+    Optional Arguments:
+      -h\tprint usage message and exit
+      --help\tprint this help message and exit
+      -c|--clip\tCopy to clipboard
+"</span>
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-<span class="org-comment-delimiter"># </span><span class="org-comment">Unsetset local variables to clean the environment.</span>
-<span class="org-function-name">unset_vars</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<span class="org-comment-delimiter"># </span><span class="org-comment">Unsetset local variables to clean the environment.
+</span><span class="org-function-name">unset_vars</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-builtin">unset</span> help_msg
     <span class="org-builtin">unset</span> usage
     <span class="org-builtin">unset</span> proxy_port
@@ -224,43 +223,42 @@ This section tangles the code (POSIX)
     <span class="org-builtin">unset</span> proxy_header
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-<span class="org-comment-delimiter"># </span><span class="org-comment">Clean environment and exit optionally with an exit error code</span>
-<span class="org-function-name">clean_exit</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<span class="org-comment-delimiter"># </span><span class="org-comment">Clean environment and exit optionally with an exit error code
+</span><span class="org-function-name">clean_exit</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     unset_vars
     <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -n <span class="org-string">"${1}"</span> <span class="org-rainbow-delimiters-depth-2">]</span> &amp;&amp; <span class="org-rainbow-delimiters-depth-2">[</span> <span class="org-string">"${1}"</span> -ne <span class="org-string">"0"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
         <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -n <span class="org-string">"${2}"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
-            <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059</span>
-            printf <span class="org-string">"${2}\n"</span> &gt;&amp;2
+            <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059
+</span>            printf <span class="org-string">"${2}\n"</span> &gt;&amp;2
         <span class="org-keyword">fi</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2086</span>
-        <span class="org-keyword">exit</span> $<span class="org-rainbow-delimiters-depth-2">{</span><span class="org-variable-name">1</span><span class="org-rainbow-delimiters-depth-2">}</span>
+        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2086
+</span>        <span class="org-keyword">exit</span> $<span class="org-rainbow-delimiters-depth-2">{</span><span class="org-variable-name">1</span><span class="org-rainbow-delimiters-depth-2">}</span>
     <span class="org-keyword">fi</span>
     <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -n <span class="org-string">"${2}"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059</span>
-        printf <span class="org-string">"${2}\n"</span>
+        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059
+</span>        printf <span class="org-string">"${2}\n"</span>
     <span class="org-keyword">fi</span>
     <span class="org-keyword">exit</span> 0
 <span class="org-rainbow-delimiters-depth-1">}</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgc741936" class="outline-3">
-<h3 id="orgc741936">Parse command</h3>
-<div class="outline-text-3" id="text-orgc741936">
+<div id="outline-container-orga71373a" class="outline-3">
+<h3 id="orga71373a">Parse command</h3>
+<div class="outline-text-3" id="text-orga71373a">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Parse command line arguments</span>
-<span class="org-function-name">cli</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Parse command line arguments
+</span><span class="org-function-name">cli</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-keyword">while</span> <span class="org-rainbow-delimiters-depth-2">[</span> $<span class="org-variable-name">#</span> -gt 0 <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">do</span>
         <span class="org-keyword">case</span> <span class="org-string">"${1}"</span><span class="org-keyword"> in</span>
             -h)
-                <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059</span>
-                clean_exit 0 <span class="org-string">"${usage}"</span>
+                <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059
+</span>                clean_exit 0 <span class="org-string">"${usage}"</span>
                 ;;
             --help)
-                <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059</span>
-                clean_exit 0 <span class="org-string">"${help_msg}"</span>
+                <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059
+</span>                clean_exit 0 <span class="org-string">"${help_msg}"</span>
                 ;;
             -c|--clip)
                 <span class="org-variable-name">clip</span>=true
@@ -271,20 +269,19 @@ This section tangles the code (POSIX)
         <span class="org-keyword">esac</span>
     <span class="org-keyword">done</span>
 <span class="org-rainbow-delimiters-depth-1">}</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org9f11f0f" class="outline-3">
-<h3 id="org9f11f0f">Extractor</h3>
+<div id="outline-container-org0d84904" class="outline-3">
+<h3 id="org0d84904">Extractor</h3>
 </div>
-<div id="outline-container-org3bdaa0e" class="outline-3">
-<h3 id="org3bdaa0e">Compiler</h3>
-<div class="outline-text-3" id="text-org3bdaa0e">
+<div id="outline-container-org4bd943d" class="outline-3">
+<h3 id="org4bd943d">Compiler</h3>
+<div class="outline-text-3" id="text-org4bd943d">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Compile proxy into the form accepted by http request.</span>
-<span class="org-function-name">compile_proxy</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Compile proxy into the form accepted by http request.
+</span><span class="org-function-name">compile_proxy</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -z <span class="org-string">"${proxy_host}"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
         <span class="org-keyword">return</span>
     <span class="org-keyword">fi</span>
@@ -309,17 +306,16 @@ This section tangles the code (POSIX)
     <span class="org-variable-name">proxy_header</span>=<span class="org-string">"${proxy_header}/"</span>
     <span class="org-builtin">unset</span> scrt
 <span class="org-rainbow-delimiters-depth-1">}</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgdbd4f0a" class="outline-3">
-<h3 id="orgdbd4f0a">Main routine call</h3>
-<div class="outline-text-3" id="text-orgdbd4f0a">
+<div id="outline-container-org0d6d82f" class="outline-3">
+<h3 id="org0d6d82f">Main routine call</h3>
+<div class="outline-text-3" id="text-org0d6d82f">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Main routine call</span>
-<span class="org-function-name">main</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Main routine call
+</span><span class="org-function-name">main</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     set_vars
     cli <span class="org-string">"$@"</span>
     get_pass_proxy
@@ -335,7 +331,7 @@ This section tangles the code (POSIX)
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
 main <span class="org-string">"$@"</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
@@ -343,7 +339,7 @@ main <span class="org-string">"$@"</span>
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: Pradyumna Paranjape</p>
-<p class="date">Created: Thu, 2024-07-18 10:40+0530</p>
+<p class="date">Created: Thu, 2026-12-10 19:26+0530</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

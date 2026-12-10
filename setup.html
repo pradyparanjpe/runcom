@@ -3,18 +3,22 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- Thu, 2024-07-18 10:40+0530 -->
+<!-- Thu, 2026-12-10 19:26+0530 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Setup runcom</title>
 <meta name="author" content="Pradyumna Paranjape" />
 <meta name="generator" content="Org Mode" />
-<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/htmlize.css"/>
-<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/htmlize.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/code-copy.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/search.css"/>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/lib/js/jquery.stickytableheaders.min.js"></script>
-<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/vendor/stickytableheaders/jquery.stickytableheaders.min.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/search.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/code-copy.js"></script>
 </head>
 <body>
 <div id="content" class="content">
@@ -23,49 +27,48 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge93bcae">Headers</a></li>
-<li><a href="#orgabd888b">Legend</a>
+<li><a href="#org0a7f4c2">Headers</a></li>
+<li><a href="#orga51203b">Legend</a>
 <ul>
-<li><a href="#org8cafe41">Brackets</a></li>
+<li><a href="#orgee2d84b">Brackets</a></li>
 </ul>
 </li>
-<li><a href="#orgc868b0c">Requirements</a>
+<li><a href="#orgc3949f8">Requirements</a>
 <ul>
-<li><a href="#org6d015eb">Knowledge</a></li>
-<li><a href="#orge308643">Dependencies</a></li>
+<li><a href="#org40eb9f0">Knowledge</a></li>
+<li><a href="#org1cbe079">Dependencies</a></li>
 </ul>
 </li>
-<li><a href="#org1133c81">Set-up</a>
+<li><a href="#org9565dc6">Set-up</a>
 <ul>
-<li><a href="#orgafb49ed">Bootstrap set-up using script</a></li>
-<li><a href="#org5150c81">Guide for manual set-up.</a></li>
+<li><a href="#orgeec9e14">Bootstrap set-up using script</a></li>
+<li><a href="#orgb916a2d">Guide for manual set-up.</a></li>
 </ul>
 </li>
-<li><a href="#org6e986fb">Undo Set-up</a>
+<li><a href="#org01e95f5">Undo Set-up</a>
 <ul>
-<li><a href="#org0276992">Bootstrap unset using script</a></li>
-<li><a href="#org1d5fd7f">Guide to manually undo set-up.</a></li>
+<li><a href="#org773c2d3">Bootstrap unset using script</a></li>
+<li><a href="#org167fd95">Guide to manually undo set-up.</a></li>
 </ul>
 </li>
-<li><a href="#orgfc63cf2">Personalization</a>
+<li><a href="#org5cad682">Personalization</a>
 <ul>
-<li><a href="#org66b043f">Proxy settings</a></li>
+<li><a href="#orgab081af">Proxy settings</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-
-<div id="outline-container-orge93bcae" class="outline-2">
-<h2 id="orge93bcae">Headers</h2>
+<div id="outline-container-org0a7f4c2" class="outline-2">
+<h2 id="org0a7f4c2">Headers</h2>
 </div>
-<div id="outline-container-orgabd888b" class="outline-2">
-<h2 id="orgabd888b">Legend</h2>
-<div class="outline-text-2" id="text-orgabd888b">
+<div id="outline-container-orga51203b" class="outline-2">
+<h2 id="orga51203b">Legend</h2>
+<div class="outline-text-2" id="text-orga51203b">
 </div>
-<div id="outline-container-org8cafe41" class="outline-3">
-<h3 id="org8cafe41">Brackets</h3>
-<div class="outline-text-3" id="text-org8cafe41">
+<div id="outline-container-orgee2d84b" class="outline-3">
+<h3 id="orgee2d84b">Brackets</h3>
+<div class="outline-text-3" id="text-orgee2d84b">
 <ul class="org-ul">
 <li><b>Square</b> <code>[]</code>: optional parts: <code>W[orld]H[ealth]O[rganisation]</code></li>
 <li><b>Angular</b> <code>&lt;&gt;</code>: instructions to fill: <code>&lt;a global organisation&gt;</code></li>
@@ -75,20 +78,19 @@
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgc868b0c" class="outline-2">
-<h2 id="orgc868b0c">Requirements</h2>
-<div class="outline-text-2" id="text-orgc868b0c">
+<div id="outline-container-orgc3949f8" class="outline-2">
+<h2 id="orgc3949f8">Requirements</h2>
+<div class="outline-text-2" id="text-orgc3949f8">
 </div>
-<div id="outline-container-org6d015eb" class="outline-3">
-<h3 id="org6d015eb">Knowledge</h3>
-<div class="outline-text-3" id="text-org6d015eb">
+<div id="outline-container-org40eb9f0" class="outline-3">
+<h3 id="org40eb9f0">Knowledge</h3>
+<div class="outline-text-3" id="text-org40eb9f0">
 <ul class="org-ul">
 <li>Linux shell commands. We shall try to be POSIX-compliant</li>
 <li>Knowledge of Linux, &ldquo;dot-files&rdquo;</li>
 <li>super user (sudo) permissions (only for package installation)</li>
 </ul>
-<div class="warning" id="org3dcb749">
+<div class="warning" id="org8dcb6b0">
 <p>
 Avoid <b>sudo</b> as much as possible.
 </p>
@@ -96,10 +98,9 @@ Avoid <b>sudo</b> as much as possible.
 </div>
 </div>
 </div>
-
-<div id="outline-container-orge308643" class="outline-3">
-<h3 id="orge308643">Dependencies</h3>
-<div class="outline-text-3" id="text-orge308643">
+<div id="outline-container-org1cbe079" class="outline-3">
+<h3 id="org1cbe079">Dependencies</h3>
+<div class="outline-text-3" id="text-org1cbe079">
 <ul class="org-ul">
 <li>A GNU/Linux distribution.
 I use <a href="https://archlinux.org">arch</a> <a href="https://knowyourmeme.com/memes/btw-i-use-arch">btw</a>.</li>
@@ -109,7 +110,7 @@ I use <a href="https://archlinux.org">arch</a> <a href="https://knowyourmeme.com
 <li><a href="https://git-scm.com/">git</a>: git it.</li>
 </ul>
 
-<div class="important" id="orgcbd778e">
+<div class="important" id="org11eac2a">
 <p>
 For Alpine Linux, <a href="file:///etc/apk/repositories">enable</a> the <a href="https://&lt;mirror-server&gt;/alpine/%3Cversion%3E/community">community repository</a>.
 </p>
@@ -119,19 +120,18 @@ For Alpine Linux, <a href="file:///etc/apk/repositories">enable</a> the <a href=
 
 </div>
 </div>
-
-<div id="outline-container-org0c0ed3e" class="outline-4">
-<h4 id="org0c0ed3e">Bootstrap installation of dependencies</h4>
-<div class="outline-text-4" id="text-org0c0ed3e">
+<div id="outline-container-orgdea7dff" class="outline-4">
+<h4 id="orgdea7dff">Bootstrap installation of dependencies</h4>
+<div class="outline-text-4" id="text-orgdea7dff">
 <p>
 For automated installation of dependencies, run the <a href="./setup/dependencies.sh">dependencies script</a> with elevated privileges.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">curl -sLf <span class="org-string">"https://pradyparanjpe.gitlab.io/runcom/setup/dependencies.sh"</span> | sudo sh
-</pre>
+<pre class="src src-sh"><code>curl -sLf <span class="org-string">"https://pradyparanjpe.github.io/runcom/setup/dependencies.sh"</span> | sudo sh
+</code></pre>
 </div>
 
-<div class="note" id="org8133160">
+<div class="note" id="orgc50ecf6">
 <p>
 Inspecting scripts before running them (especially with <code>sudo</code>) is always a good idea.
 The <i>dependencies</i> script is tangled (with automation wrappers) from the code below.
@@ -141,71 +141,65 @@ If you feel an urge to inspect it or if it fails, install dependencies manually 
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgcd8741a" class="outline-4">
-<h4 id="orgcd8741a">Guide for manual installation of dependencies.</h4>
-<div class="outline-text-4" id="text-orgcd8741a">
+<div id="outline-container-org5e96688" class="outline-4">
+<h4 id="org5e96688">Guide for manual installation of dependencies.</h4>
+<div class="outline-text-4" id="text-org5e96688">
 <p>
 Use suitable package manager (<a href="https://wiki.debian.org/Apt">apt</a>|<a href="https://pkgs.alpinelinux.org/packages">apk</a>|<a href="https://docs.fedoraproject.org/en-US/fedora/latest/system-administrators-guide/package-management/DNF/">dnf</a>|<a href="https://archlinux.org/pacman/">pacman</a>|<a href="https://documentation.suse.com/smart/linux/html/concept-zypper/index.html">zypper</a>) to install coreutils, curl, git, stow.
 It may be useful to update existing packages and repository database before installing packages.
 </p>
 </div>
 <ul class="org-ul">
-<li><a id="org01416c2"></a>dnf: Fedora, RockyLinux, RHEL, CentOS<br />
-<div class="outline-text-5" id="text-org01416c2">
+<li><a id="orgddc20eb"></a>dnf: Fedora, RockyLinux, RHEL, CentOS<br />
+<div class="outline-text-5" id="text-orgddc20eb">
 <div class="org-src-container">
-<pre class="src src-sh">dnf -y update || <span class="org-keyword">return</span> 65
+<pre class="src src-sh"><code>dnf -y update || <span class="org-keyword">return</span> 65
 dnf -y install coreutils curl git stow || <span class="org-keyword">return</span> 66
-</pre>
+</code></pre>
 </div>
 </div>
 </li>
-
-<li><a id="org13adfb4"></a>apk: Alpine Linux<br />
-<div class="outline-text-5" id="text-org13adfb4">
+<li><a id="orgb87b0af"></a>apk: Alpine Linux<br />
+<div class="outline-text-5" id="text-orgb87b0af">
 <div class="org-src-container">
-<pre class="src src-sh">apk update || <span class="org-keyword">return</span> 65
+<pre class="src src-sh"><code>apk update || <span class="org-keyword">return</span> 65
 apk --virtual runcom add coreutils curl git stow || <span class="org-keyword">return</span> 66
-</pre>
+</code></pre>
 </div>
 </div>
 </li>
-
-<li><a id="orgf34a356"></a>apt: Debian, Ubuntu<br />
-<div class="outline-text-5" id="text-orgf34a356">
+<li><a id="org055aaf7"></a>apt: Debian, Ubuntu<br />
+<div class="outline-text-5" id="text-org055aaf7">
 <div class="org-src-container">
-<pre class="src src-sh">apt update || <span class="org-keyword">return</span> 65
+<pre class="src src-sh"><code>apt update || <span class="org-keyword">return</span> 65
 apt install -y coreutils curl git stow || <span class="org-keyword">return</span> 66
-</pre>
+</code></pre>
 </div>
 </div>
 </li>
-
-<li><a id="org7cd1b4d"></a>zypper: OpenSuSE, SuSE<br />
-<div class="outline-text-5" id="text-org7cd1b4d">
+<li><a id="org96edbb1"></a>zypper: OpenSuSE, SuSE<br />
+<div class="outline-text-5" id="text-org96edbb1">
 <div class="org-src-container">
-<pre class="src src-sh">zypper ref || <span class="org-keyword">return</span> 65
+<pre class="src src-sh"><code>zypper ref || <span class="org-keyword">return</span> 65
 zypper -n install coreutils curl git stow || <span class="org-keyword">return</span> 66
-</pre>
+</code></pre>
 </div>
 </div>
 </li>
-
-<li><a id="org7cbaafe"></a>pacman: Arch, Manjaro<br />
-<div class="outline-text-5" id="text-org7cbaafe">
+<li><a id="org8ec1eba"></a>pacman: Arch, Manjaro<br />
+<div class="outline-text-5" id="text-org8ec1eba">
 <div class="org-src-container">
-<pre class="src src-sh">pacman --noconfirm -Syu coreutils curl git stow || <span class="org-keyword">return</span> 65
-</pre>
+<pre class="src src-sh"><code>pacman --noconfirm -Syu coreutils curl git stow || <span class="org-keyword">return</span> 65
+</code></pre>
 </div>
 </div>
 </li>
-
-<li><a id="org7e7a9fc"></a>brew: Mac (untested)<br />
-<div class="outline-text-5" id="text-org7e7a9fc">
+<li><a id="orgb7c3dfa"></a>brew: Mac (untested)<br />
+<div class="outline-text-5" id="text-orgb7c3dfa">
 <div class="org-src-container">
-<pre class="src src-sh">brew update || <span class="org-keyword">return</span> 65
+<pre class="src src-sh"><code>brew update || <span class="org-keyword">return</span> 65
 brew install coreutils curl git stow || <span class="org-keyword">return</span> 66
-</pre>
+</code></pre>
 </div>
 </div>
 </li>
@@ -213,23 +207,22 @@ brew install coreutils curl git stow || <span class="org-keyword">return</span> 
 </div>
 </div>
 </div>
-
-<div id="outline-container-org1133c81" class="outline-2">
-<h2 id="org1133c81">Set-up</h2>
-<div class="outline-text-2" id="text-org1133c81">
+<div id="outline-container-org9565dc6" class="outline-2">
+<h2 id="org9565dc6">Set-up</h2>
+<div class="outline-text-2" id="text-org9565dc6">
 <ul class="org-ul">
-<li>Affirm <a href="#orgc868b0c">requirements</a>.</li>
+<li>Affirm <a href="#orgc3949f8">requirements</a>.</li>
 </ul>
-<div class="warning" id="orge946762">
+<div class="warning" id="org6397615">
 <p>
 Do <b>NOT</b> use <code>sudo</code> during set-up.
 </p>
 
 </div>
 
-<div class="warning" id="org5782988">
+<div class="warning" id="orgf1fe42c">
 <p>
-The next steps require you to delete all <a href="index.html#orgc8affa0">stowed dotfiles</a>.
+The next steps require you to delete all <a href="index.html#org0055813">stowed dotfiles</a>.
 We shall copy them in a directory named <code>${XDG_CACHE_HOME:-${HOME}/.cache}/OLD_CONFIG</code> before proceeding.
 Preserve this backup, you will need this during undoing set-up.
 </p>
@@ -239,19 +232,18 @@ Preserve this backup, you will need this during undoing set-up.
 
 </div>
 </div>
-
-<div id="outline-container-orgafb49ed" class="outline-3">
-<h3 id="orgafb49ed">Bootstrap set-up using script</h3>
-<div class="outline-text-3" id="text-orgafb49ed">
+<div id="outline-container-orgeec9e14" class="outline-3">
+<h3 id="orgeec9e14">Bootstrap set-up using script</h3>
+<div class="outline-text-3" id="text-orgeec9e14">
 <p>
 Set-up may be bootstrapped by running the <a href="./setup/setup.sh">setup</a> script.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">curl -sLf <span class="org-string">"https://pradyparanjpe.gitlab.io/runcom/setup/setup.sh"</span> | sh
-</pre>
+<pre class="src src-sh"><code>curl -sLf <span class="org-string">"https://pradyparanjpe.github.io/runcom/setup/setup.sh"</span> | sh
+</code></pre>
 </div>
 
-<div class="note" id="orgc6127c3">
+<div class="note" id="orgec456f8">
 <p>
 Inspecting scripts before running them is generally a good idea.
 The <i>set-up</i> script is tangled (with automation wrappers) from the code below.
@@ -261,32 +253,30 @@ If you feel an urge to inspect it or if it fails, follow manual set-up instructi
 </div>
 </div>
 </div>
-
-<div id="outline-container-org5150c81" class="outline-3">
-<h3 id="org5150c81">Guide for manual set-up.</h3>
-<div class="outline-text-3" id="text-org5150c81">
+<div id="outline-container-orgb916a2d" class="outline-3">
+<h3 id="orgb916a2d">Guide for manual set-up.</h3>
+<div class="outline-text-3" id="text-orgb916a2d">
 </div>
-<div id="outline-container-org3bcccba" class="outline-4">
-<h4 id="org3bcccba">Clone the repository and place at <code>${RUNCOMDIR}</code></h4>
-<div class="outline-text-4" id="text-org3bcccba">
+<div id="outline-container-orge87104e" class="outline-4">
+<h4 id="orge87104e">Clone the repository and place at <code>${RUNCOMDIR}</code></h4>
+<div class="outline-text-4" id="text-orge87104e">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-variable-name">RUNCOMDIR</span>=<span class="org-string">"${HOME}/.runcom"</span>
+<pre class="src src-sh"><code><span class="org-variable-name">RUNCOMDIR</span>=<span class="org-string">"${HOME}/.runcom"</span>
 git clone --recurse-submodules <span class="org-sh-escaped-newline">\</span>
-    <span class="org-string">"https://gitlab.com/pradyparanjpe/runcom"</span> <span class="org-sh-escaped-newline">\</span>
+    <span class="org-string">"https://github.com/pradyparanjpe/runcom"</span> <span class="org-sh-escaped-newline">\</span>
     <span class="org-string">"${RUNCOMDIR}"</span> || <span class="org-keyword">exit</span> 1
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgb5a539d" class="outline-4">
-<h4 id="orgb5a539d">Stow dot-files</h4>
-<div class="outline-text-4" id="text-orgb5a539d">
+<div id="outline-container-org7e2d168" class="outline-4">
+<h4 id="org7e2d168">Stow dot-files</h4>
+<div class="outline-text-4" id="text-org7e2d168">
 </div>
 <ul class="org-ul">
-<li><a id="orgf024a26"></a>Optionally, edit <code>stow</code>&rsquo;s local ignore file<br />
-<div class="outline-text-5" id="text-orgf024a26">
-<div class="seealso" id="orgfee809f">
+<li><a id="org773dc62"></a>Optionally, edit <code>stow</code>&rsquo;s local ignore file<br />
+<div class="outline-text-5" id="text-org773dc62">
+<div class="seealso" id="org925c3d3">
 <ul class="org-ul">
 <li><a href="index.html#unstow">Unsubscription</a></li>
 </ul>
@@ -297,7 +287,7 @@ git clone --recurse-submodules <span class="org-sh-escaped-newline">\</span>
 Use following as a template and place it at <code>dotfiles/.stow-local-ignore</code>.
 </p>
 <div class="org-src-container">
-<pre class="src src-markdown"><span class="org-markdown-header-delimiter">## </span><span class="org-markdown-header-face-2">Stow ignore</span>
+<pre class="src src-markdown"><code><span class="org-markdown-header-delimiter">## </span><span class="org-markdown-header-face-2">Stow ignore</span>
 <span class="org-markdown-header-delimiter">## </span><span class="org-markdown-header-face-2">See runcom's 'Unsubscription from configuration'</span>
 <span class="org-markdown-header-delimiter">## </span><span class="org-markdown-header-face-2">See https://www.gnu.org/software/stow/manual/html_node/Ignore-Lists.html</span>
 #
@@ -319,7 +309,7 @@ Use following as a template and place it at <code>dotfiles/.stow-local-ignore</c
 <span class="org-markdown-header-delimiter"># </span><span class="org-markdown-header-face-1"><span class="org-markdown-markup">\</span></span><span class="org-markdown-header-face-1">.shrc</span><span class="org-markdown-header-face-1"><span class="org-markdown-markup">\</span></span><span class="org-markdown-header-face-1">.d</span>
 <span class="org-markdown-header-delimiter"># </span><span class="org-markdown-header-face-1"><span class="org-markdown-markup">\</span></span><span class="org-markdown-header-face-1">.shrc</span><span class="org-markdown-header-face-1"><span class="org-markdown-markup">\</span></span><span class="org-markdown-header-face-1">.d/alternatives</span>
 <span class="org-markdown-header-delimiter"># </span><span class="org-markdown-header-face-1"><span class="org-markdown-markup">\</span></span><span class="org-markdown-header-face-1">.shrc</span><span class="org-markdown-header-face-1"><span class="org-markdown-markup">\</span></span><span class="org-markdown-header-face-1">.d/</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -327,15 +317,15 @@ Or copy it.
 This ignore-file, being <i>gitignored</i>, will not be altered upon upstream edits.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">cp --update=none <span class="org-string">"${RUNCOMDIR}/setup/dot-stow-local-ignore"</span> <span class="org-sh-escaped-newline">\</span>
+<pre class="src src-sh"><code>cp --update=none <span class="org-string">"${RUNCOMDIR}/setup/dot-stow-local-ignore"</span> <span class="org-sh-escaped-newline">\</span>
    <span class="org-string">"${RUNCOMDIR}/dotfiles/.stow-local-ignore"</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
 Before going ahead, edit the file <code>${RUNCOMDIR}/dotfiles/.stow-local-ignore</code> to unsubscribe some files.
 </p>
-<div class="tip" id="org6ba809f">
+<div class="tip" id="org63efdd6">
 <ul class="org-ul">
 <li>My configuration <code>.config</code> is ignored by default; because opt-In is better than opt-out.
 To subscribe to some of my personal configuration, comment out the <code>\.config/</code> entry.</li>
@@ -345,11 +335,10 @@ To subscribe to some of my personal configuration, comment out the <code>\.confi
 </div>
 </div>
 </li>
-
-<li><a id="org5686bd9"></a>Preserve &rsquo;current&rsquo; configuration<br />
-<div class="outline-text-5" id="text-org5686bd9">
+<li><a id="orgbd1cac6"></a>Preserve &rsquo;current&rsquo; configuration<br />
+<div class="outline-text-5" id="text-orgbd1cac6">
 <div class="org-src-container">
-<pre class="src src-markdown"><span class="org-markdown-header-delimiter"># </span><span class="org-markdown-header-face-1">RUNCOM backup</span>
+<pre class="src src-markdown"><code><span class="org-markdown-header-delimiter"># </span><span class="org-markdown-header-face-1">RUNCOM backup</span>
 This directory contains a backup of configuration that existed before runcom was setup.
 Files in this directory may be merged to their respective place after inspection.
 A corresponding entry should be added to the <span class="org-markdown-markup">`</span><span class="org-markdown-inline-code">RUNCOMDIR/dotfiles/.stow-local-ignore</span><span class="org-markdown-markup">`</span>.
@@ -357,7 +346,7 @@ I recommend that this directory should <span class="org-markdown-markup">**</spa
 It will be required to undo the setup.
 
 See <span class="org-markdown-markup">[</span><span class="org-markdown-link">Runcom setup</span><span class="org-markdown-markup">](</span><span class="org-markdown-url">https://pradyparanjpe.github.io/runcom/setup.html</span><span class="org-markdown-markup">)</span>.
-</pre>
+</code></pre>
 </div>
 
 <p>
@@ -365,75 +354,72 @@ Create a directory to store current configuration in a <b>visible</b> folder in 
 Place the above <code>README</code>.md that describes this directory.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-variable-name">presence</span>=<span class="org-string">"${XDG_CACHE_HOME:-${HOME}/.cache}/OLD_CONFIG"</span>
+<pre class="src src-sh"><code><span class="org-variable-name">presence</span>=<span class="org-string">"${XDG_CACHE_HOME:-${HOME}/.cache}/OLD_CONFIG"</span>
 mkdir -p <span class="org-string">"${presence}"</span>
 cp --update=none <span class="org-string">"${RUNCOMDIR}/setup/backup.md"</span> <span class="org-string">"${presence}/README.md"</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </li>
-
-<li><a id="org6eb2e4c"></a>Move conflicting files to OLD_CONFIG.<br />
-<div class="outline-text-5" id="text-org6eb2e4c">
+<li><a id="org5eb8b10"></a>Move conflicting files to OLD_CONFIG.<br />
+<div class="outline-text-5" id="text-org5eb8b10">
 <div class="org-src-container">
-<pre class="src src-sh">stow --simulate --no-folding --dotfiles --verbose --stow <span class="org-sh-escaped-newline">\</span>
+<pre class="src src-sh"><code>stow --simulate --no-folding --dotfiles --verbose --stow <span class="org-sh-escaped-newline">\</span>
      -t <span class="org-string">"${HOME}"</span> <span class="org-sh-escaped-newline">\</span>
      -d <span class="org-string">"${RUNCOMDIR}/"</span> <span class="org-sh-escaped-newline">\</span>
      dotfiles 2&gt;&amp;1 &gt;/dev/null <span class="org-sh-escaped-newline">\</span>
     | grep -o <span class="org-string">'target \+\S\+\? '</span> <span class="org-sh-escaped-newline">\</span>
     | cut -d<span class="org-string">' '</span> -f2 <span class="org-sh-escaped-newline">\</span>
     | xargs -I<span class="org-rainbow-delimiters-depth-1">{}</span> mv <span class="org-rainbow-delimiters-depth-1">{}</span> <span class="org-string">"${presence}"</span>/<span class="org-rainbow-delimiters-depth-1">{}</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </li>
-
-<li><a id="orgec04be8"></a>Use <code>GNU stow</code> to create symlinked structure for all contents in <code>${RUNCOMDIR}/dotfiles</code> in <code>${HOME}</code>.<br />
-<div class="outline-text-5" id="text-orgec04be8">
+<li><a id="org556f9ba"></a>Use <code>GNU stow</code> to create symlinked structure for all contents in <code>${RUNCOMDIR}/dotfiles</code> in <code>${HOME}</code>.<br />
+<div class="outline-text-5" id="text-org556f9ba">
 <p>
 With the following options, if <code>stow</code> finds a pre-existing directory, symlinks are created inside that directory.
 If <code>stow</code> finds a pre-existing file (non-directory), it throws error.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-keyword">if</span> stow --no-folding --dotfiles -v --restow <span class="org-sh-escaped-newline">\</span>
+<pre class="src src-sh"><code><span class="org-keyword">if</span> stow --no-folding --dotfiles -v --restow <span class="org-sh-escaped-newline">\</span>
         -t <span class="org-string">"${HOME}"</span> <span class="org-sh-escaped-newline">\</span>
         -d <span class="org-string">"${RUNCOMDIR}"</span> <span class="org-sh-escaped-newline">\</span>
         dotfiles ; <span class="org-keyword">then</span>
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">Engrave RUNCOMDIR path</span>
-    mkdir -p <span class="org-string">"${HOME}/.profile.d/base_path"</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">Engrave RUNCOMDIR path
+</span>    mkdir -p <span class="org-string">"${HOME}/.profile.d/base_path"</span>
     printf <span class="org-string">"RUNCOMDIR=\"%s\"\nexport RUNCOMDIR\n"</span> <span class="org-string">"${RUNCOMDIR}"</span> <span class="org-sh-escaped-newline">\</span>
            &gt; <span class="org-string">"${HOME}/.profile.d/00-base-path"</span>
 <span class="org-keyword">else</span>
-    <span class="org-comment-delimiter"># </span><span class="org-comment">stow threw error</span>
-    <span class="org-variable-name">stow_error</span>=<span class="org-string">"$?"</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">stow threw error
+</span>    <span class="org-variable-name">stow_error</span>=<span class="org-string">"$?"</span>
     printf <span class="org-string">"Fix above errors and try again."</span>
     <span class="org-keyword">exit</span> <span class="org-string">"${stow_error}"</span>
 <span class="org-keyword">fi</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </li>
 </ul>
 </div>
-
-<div id="outline-container-orgfbb288d" class="outline-4">
-<h4 id="orgfbb288d">Set up HOMEs for Languages</h4>
-<div class="outline-text-4" id="text-orgfbb288d">
+<div id="outline-container-org577b7ad" class="outline-4">
+<h4 id="org577b7ad">Set up HOMEs for Languages</h4>
+<div class="outline-text-4" id="text-org577b7ad">
 <p>
 Cargo (RUST), GO clutter <code>${HOME}</code> with its <i>data</i>.
 Put it at the right place.
 Cargo&rsquo;s binaries, GOBIN should be installed in <code>${XDG_DATA_HOME}/../bin</code> like python3.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">@description</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Move root of LANGuage named as (HOME/$1) to XDG_DATA_HOME/$1. e.g. ".cargo"</span>
-<span class="org-comment-delimiter">#  </span><span class="org-comment">Any leading dots are stripped to unhide.</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Set Language ROOT Variable ($2) to point to that location. e.g. "CARGO_HOME"</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Symlink ($3) bin location relative to ROOT to "XDG_DATA_HOME/../bin/".</span>
-<span class="org-comment-delimiter">#   </span><span class="org-comment">E.g. bin: ROOT/bin -&gt; "XDG_DATA_HOME/../bin/". Default: bin</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Set BINVAR ($4) to point to "XDG_DATA_HOME/../bin/". e.g. GOBIN.</span>
-<span class="org-function-name">move_roots</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">@description
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Move root of LANGuage named as (HOME/$1) to XDG_DATA_HOME/$1. e.g. ".cargo"
+</span><span class="org-comment-delimiter">#  </span><span class="org-comment">Any leading dots are stripped to unhide.
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Set Language ROOT Variable ($2) to point to that location. e.g. "CARGO_HOME"
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Symlink ($3) bin location relative to ROOT to "XDG_DATA_HOME/../bin/".
+</span><span class="org-comment-delimiter">#   </span><span class="org-comment">E.g. bin: ROOT/bin -&gt; "XDG_DATA_HOME/../bin/". Default: bin
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Set BINVAR ($4) to point to "XDG_DATA_HOME/../bin/". e.g. GOBIN.
+</span><span class="org-function-name">move_roots</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-variable-name">local_bin</span>=<span class="org-string">"$(realpath "${XDG_DATA_HOME:-${HOME}/.local/share}/../bin")"</span>
     <span class="org-variable-name">lang_home</span>=<span class="org-string">"${XDG_DATA_HOME:-${HOME}/.local/share}/${1##*.}"</span>
     <span class="org-variable-name">bad_lang_home</span>=<span class="org-string">"${HOME}/${1}"</span>
@@ -456,33 +442,33 @@ Cargo&rsquo;s binaries, GOBIN should be installed in <code>${XDG_DATA_HOME}/../b
     <span class="org-keyword">fi</span>
     <span class="org-builtin">unset</span> local_bin lang_home bad_lang_home root_lang_bin
 <span class="org-rainbow-delimiters-depth-1">}</span>
-</pre>
+</code></pre>
 </div>
 
 <p>
 Move roots for CARGO_HOME and GOPATH to <code>${XDG_DATA_HOME}</code>.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh">move_roots .cargo CARGO_HOME
+<pre class="src src-sh"><code>move_roots .cargo CARGO_HOME
 move_roots go GOPATH
-</pre>
+</code></pre>
 </div>
 
-<div class="todo" id="org20f7182">
+<div class="todo" id="org1907279">
 <p>
 TODO: Add more languages.
 </p>
 
 </div>
 
-<div class="tip" id="orgc16ec52">
+<div class="tip" id="orgb95b12a">
 <ul class="org-ul">
 <li>Remember to keep the repository updated.</li>
 </ul>
 
 <div class="org-src-container">
-<pre class="src src-sh">git pull --recurse-submodules
-</pre>
+<pre class="src src-sh"><code>git pull --recurse-submodules
+</code></pre>
 </div>
 
 </div>
@@ -490,18 +476,17 @@ TODO: Add more languages.
 </div>
 </div>
 </div>
-
-<div id="outline-container-org6e986fb" class="outline-2">
-<h2 id="org6e986fb">Undo Set-up</h2>
-<div class="outline-text-2" id="text-org6e986fb">
-<div class="warning" id="orgd55b95b">
+<div id="outline-container-org01e95f5" class="outline-2">
+<h2 id="org01e95f5">Undo Set-up</h2>
+<div class="outline-text-2" id="text-org01e95f5">
+<div class="warning" id="org84ed6a8">
 <p>
 Do <b>NOT</b> use <code>sudo</code> during unset.
 </p>
 
 </div>
 
-<div class="note" id="orgc3d8c94">
+<div class="note" id="orga539d49">
 <ul class="org-ul">
 <li>The next steps will require a directory containing &rsquo;old configuration files&rsquo;.</li>
 <li>You HAD BEEN warned against deleting it during the set-up.</li>
@@ -509,19 +494,18 @@ Do <b>NOT</b> use <code>sudo</code> during unset.
 
 </div>
 </div>
-
-<div id="outline-container-org0276992" class="outline-3">
-<h3 id="org0276992">Bootstrap unset using script</h3>
-<div class="outline-text-3" id="text-org0276992">
+<div id="outline-container-org773c2d3" class="outline-3">
+<h3 id="org773c2d3">Bootstrap unset using script</h3>
+<div class="outline-text-3" id="text-org773c2d3">
 <ul class="org-ul">
 <li>Unset may be bootstrapped by running the <a href="./setup/unset.sh">unset</a> script.</li>
 </ul>
 <div class="org-src-container">
-<pre class="src src-sh">curl -sLf <span class="org-string">"https://pradyparanjpe.gitlab.io/runcom/setup/unset.sh"</span> | sh
-</pre>
+<pre class="src src-sh"><code>curl -sLf <span class="org-string">"https://pradyparanjpe.github.io/runcom/setup/unset.sh"</span> | sh
+</code></pre>
 </div>
 
-<div class="note" id="org73e9468">
+<div class="note" id="orgb8bb4c1">
 <p>
 Inspecting scripts before running them is generally a good idea.
 The <i>unset</i> script is tangled (with automation wrappers) from the code below.
@@ -531,92 +515,87 @@ If you feel an urge to inspect it or if it fails, follow manual unset instructio
 </div>
 </div>
 </div>
-
-<div id="outline-container-org1d5fd7f" class="outline-3">
-<h3 id="org1d5fd7f">Guide to manually undo set-up.</h3>
-<div class="outline-text-3" id="text-org1d5fd7f">
+<div id="outline-container-org167fd95" class="outline-3">
+<h3 id="org167fd95">Guide to manually undo set-up.</h3>
+<div class="outline-text-3" id="text-org167fd95">
 </div>
-<div id="outline-container-orgc9c6aed" class="outline-4">
-<h4 id="orgc9c6aed">UnStow dot-files</h4>
-<div class="outline-text-4" id="text-orgc9c6aed">
+<div id="outline-container-org98971f3" class="outline-4">
+<h4 id="org98971f3">UnStow dot-files</h4>
+<div class="outline-text-4" id="text-org98971f3">
 <p>
 Use <code>GNU stow</code> to unstow to un-linked structure for all contents in <code>${RUNCOMDIR}/dotfiles</code> from <code>${HOME}</code>.
 </p>
 </div>
 <ul class="org-ul">
-<li><a id="org2680701"></a>RUNCOMDIR<br />
-<div class="outline-text-5" id="text-org2680701">
+<li><a id="orgf33a344"></a>RUNCOMDIR<br />
+<div class="outline-text-5" id="text-orgf33a344">
 <p>
 We expect <code>$RUNCOMDIR</code> to be set via <code>${HOME}/.profile</code>.
 Set it by hand otherwise.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-variable-name">RUNCOMDIR</span>=<span class="org-string">"${RUNCOMDIR:-${HOME}/.runcom}"</span>
-</pre>
+<pre class="src src-sh"><code><span class="org-variable-name">RUNCOMDIR</span>=<span class="org-string">"${RUNCOMDIR:-${HOME}/.runcom}"</span>
+</code></pre>
 </div>
 </div>
 </li>
-
-<li><a id="orgeaa03c5"></a>UnStow<br />
-<div class="outline-text-5" id="text-orgeaa03c5">
+<li><a id="org0a7e522"></a>UnStow<br />
+<div class="outline-text-5" id="text-org0a7e522">
 <div class="org-src-container">
-<pre class="src src-sh">stow -v -t <span class="org-string">"${HOME}"</span> -d <span class="org-string">"${RUNCOMDIR}"</span> -D dotfiles
-</pre>
+<pre class="src src-sh"><code>stow -v -t <span class="org-string">"${HOME}"</span> -d <span class="org-string">"${RUNCOMDIR}"</span> -D dotfiles
+</code></pre>
 </div>
 </div>
 </li>
-
-<li><a id="orgd0e07c3"></a>Restore directories form <code>${XDG_CACHE_HOME:-${HOME}/.cache}/OLD_CONFIG</code><br />
-<div class="outline-text-5" id="text-orgd0e07c3">
+<li><a id="org158ec0c"></a>Restore directories form <code>${XDG_CACHE_HOME:-${HOME}/.cache}/OLD_CONFIG</code><br />
+<div class="outline-text-5" id="text-org158ec0c">
 <p>
 Replace the target directory <code>${1:-${XDG_CACHE_HOME:-${HOME}/.cache}/OLD_CONFIG}</code> in following code block with &lt;path/to/old/config/directory&gt;.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-keyword">for</span> conf_dir<span class="org-keyword"> in</span> <span class="org-string">"${1:-${XDG_CACHE_HOME:-${HOME}/.cache}/OLD_CONFIG}"</span>/*; <span class="org-keyword">do</span>
+<pre class="src src-sh"><code><span class="org-keyword">for</span> conf_dir<span class="org-keyword"> in</span> <span class="org-string">"${1:-${XDG_CACHE_HOME:-${HOME}/.cache}/OLD_CONFIG}"</span>/*; <span class="org-keyword">do</span>
     cp -r <span class="org-string">"${conf_dir}"</span> <span class="org-string">"${HOME}"</span>/. || <span class="org-keyword">break</span>
 <span class="org-keyword">done</span>
 
-<span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2181</span>
-<span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-1">[</span> $<span class="org-variable-name">?</span> -ne 0 <span class="org-rainbow-delimiters-depth-1">]</span>; <span class="org-keyword">then</span>
+<span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2181
+</span><span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-1">[</span> $<span class="org-variable-name">?</span> -ne 0 <span class="org-rainbow-delimiters-depth-1">]</span>; <span class="org-keyword">then</span>
     printf <span class="org-string">"Restoration unsuccessful, copy backup files manually.\n"</span>
 <span class="org-keyword">else</span>
     printf <span class="org-string">"Restoration successful, backup directory may be deleted.\n"</span>
 <span class="org-keyword">fi</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </li>
 </ul>
 </div>
-
-<div id="outline-container-org7ff6119" class="outline-4">
-<h4 id="org7ff6119">Delete runcom</h4>
-<div class="outline-text-4" id="text-org7ff6119">
+<div id="outline-container-org6801480" class="outline-4">
+<h4 id="org6801480">Delete runcom</h4>
+<div class="outline-text-4" id="text-org6801480">
 <p>
 Goodbye
 </p>
 
 <div class="org-src-container">
-<pre class="src src-sh">rm -rf <span class="org-string">"${RUNCOMDIR}"</span> &amp;&amp; printf <span class="org-string">"Goodbye &#128075;\n"</span>
-</pre>
+<pre class="src src-sh"><code>rm -rf <span class="org-string">"${RUNCOMDIR}"</span> &amp;&amp; printf <span class="org-string">"Goodbye &#128075;\n"</span>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgc646654" class="outline-4">
-<h4 id="orgc646654">Restore LANG_HOME</h4>
-<div class="outline-text-4" id="text-orgc646654">
+<div id="outline-container-org024181b" class="outline-4">
+<h4 id="org024181b">Restore LANG_HOME</h4>
+<div class="outline-text-4" id="text-org024181b">
 <p>
 Move <code>${XDG_DATA_HOME}/LANG</code> to <code>${HOME}/.LANG</code>.
 </p>
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">@description</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Move root of LANGuage named as XDG_DATA_HOME/$1 back to (HOME/$1). e.g. ".cargo"</span>
-<span class="org-comment-delimiter">#  </span><span class="org-comment">Any leading dots are stripped to unhide.</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Unset Language ROOT Variable ($2). e.g. "CARGO_HOME"</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Let the symlinked bin to remain at "XDG_DATA_HOME/../bin/"</span>
-<span class="org-comment-delimiter"># </span><span class="org-comment">Unset BINVAR ${3} e.g. GOBIN.</span>
-<span class="org-function-name">move_roots</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">@description
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Move root of LANGuage named as XDG_DATA_HOME/$1 back to (HOME/$1). e.g. ".cargo"
+</span><span class="org-comment-delimiter">#  </span><span class="org-comment">Any leading dots are stripped to unhide.
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Unset Language ROOT Variable ($2). e.g. "CARGO_HOME"
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Let the symlinked bin to remain at "XDG_DATA_HOME/../bin/"
+</span><span class="org-comment-delimiter"># </span><span class="org-comment">Unset BINVAR ${3} e.g. GOBIN.
+</span><span class="org-function-name">move_roots</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-variable-name">local_bin</span>=<span class="org-string">"$(realpath "${XDG_DATA_HOME:-${HOME}/.local/share}/../bin")"</span>
     <span class="org-variable-name">lang_home</span>=<span class="org-string">"${XDG_DATA_HOME:-${HOME}/.local/share}/${1##*.}"</span>
     <span class="org-variable-name">bad_lang_home</span>=<span class="org-string">"${HOME}/${1}"</span>
@@ -631,30 +610,28 @@ Move <code>${XDG_DATA_HOME}/LANG</code> to <code>${HOME}/.LANG</code>.
     <span class="org-keyword">fi</span>
     <span class="org-builtin">unset</span> local_bin lang_home bad_lang_home root_lang_bin
 <span class="org-rainbow-delimiters-depth-1">}</span>
-</pre>
+</code></pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-sh">move_roots .cargo CARGO_HOME
+<pre class="src src-sh"><code>move_roots .cargo CARGO_HOME
 move_roots go GOPATH
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgfc63cf2" class="outline-2">
-<h2 id="orgfc63cf2">Personalization</h2>
-<div class="outline-text-2" id="text-orgfc63cf2">
+<div id="outline-container-org5cad682" class="outline-2">
+<h2 id="org5cad682">Personalization</h2>
+<div class="outline-text-2" id="text-org5cad682">
 <ul class="org-ul">
 <li>To disable ui launch from <code>/dev/tty*</code>, set export environment variable <code>RUNCOM_LAUNCH_UI=false</code> in <code>~/.profile.d/UI</code>.</li>
 </ul>
 </div>
-
-<div id="outline-container-org66b043f" class="outline-3">
-<h3 id="org66b043f">Proxy settings</h3>
-<div class="outline-text-3" id="text-org66b043f">
+<div id="outline-container-orgab081af" class="outline-3">
+<h3 id="orgab081af">Proxy settings</h3>
+<div class="outline-text-3" id="text-orgab081af">
 <p>
 Read set up for <a href="./proxy_send.html">proxy_send</a>.
 </p>
@@ -664,7 +641,7 @@ Read set up for <a href="./proxy_send.html">proxy_send</a>.
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: Pradyumna Paranjape</p>
-<p class="date">Created: Thu, 2024-07-18 10:40+0530</p>
+<p class="date">Created: Thu, 2026-12-10 19:26+0530</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

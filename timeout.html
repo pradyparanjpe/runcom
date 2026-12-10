@@ -3,18 +3,22 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- Thu, 2024-07-18 10:40+0530 -->
+<!-- Thu, 2026-12-10 19:26+0530 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Info about current IP</title>
 <meta name="author" content="Pradyumna Paranjape" />
 <meta name="generator" content="Org Mode" />
-<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/htmlize.css"/>
-<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/htmlize.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/readtheorg.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/code-copy.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg/css/search.css"/>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/lib/js/jquery.stickytableheaders.min.js"></script>
-<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/vendor/stickytableheaders/jquery.stickytableheaders.min.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/search.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/readtheorg.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg/js/code-copy.js"></script>
 </head>
 <body>
 <div id="content" class="content">
@@ -23,22 +27,21 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge24a199">Description</a></li>
-<li><a href="#org7afc940">Code</a>
+<li><a href="#orgc582ed2">Description</a></li>
+<li><a href="#orgce369a9">Code</a>
 <ul>
-<li><a href="#orgd5e19d7">Handle global variables and exits</a></li>
-<li><a href="#org547b761">Parse command</a></li>
-<li><a href="#org86a146f">Execution</a></li>
-<li><a href="#org71f59dc">Main routine call</a></li>
+<li><a href="#org18e7757">Handle global variables and exits</a></li>
+<li><a href="#org49712aa">Parse command</a></li>
+<li><a href="#org3c7a8cd">Execution</a></li>
+<li><a href="#org485d9b6">Main routine call</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-
-<div id="outline-container-orge24a199" class="outline-2">
-<h2 id="orge24a199">Description</h2>
-<div class="outline-text-2" id="text-orge24a199">
+<div id="outline-container-orgc582ed2" class="outline-2">
+<h2 id="orgc582ed2">Description</h2>
+<div class="outline-text-2" id="text-orgc582ed2">
 <p>
 Wait on command, abort if timed out.
 Default: print net info within 5 seconds.
@@ -47,54 +50,52 @@ but we can&rsquo;t assume that it is installed.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org7afc940" class="outline-2">
-<h2 id="org7afc940">Code</h2>
-<div class="outline-text-2" id="text-org7afc940">
+<div id="outline-container-orgce369a9" class="outline-2">
+<h2 id="orgce369a9">Code</h2>
+<div class="outline-text-2" id="text-orgce369a9">
 <p>
 Following section tangles code.
 </p>
 </div>
-
-<div id="outline-container-orgd5e19d7" class="outline-3">
-<h3 id="orgd5e19d7">Handle global variables and exits</h3>
-<div class="outline-text-3" id="text-orgd5e19d7">
+<div id="outline-container-org18e7757" class="outline-3">
+<h3 id="org18e7757">Handle global variables and exits</h3>
+<div class="outline-text-3" id="text-org18e7757">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Set clean variables before running script.</span>
-<span class="org-function-name">set_vars</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
-    <span class="org-comment-delimiter"># </span><span class="org-comment">time out seconds</span>
-    <span class="org-variable-name">t_o_s</span>=5
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Set clean variables before running script.
+</span><span class="org-function-name">set_vars</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">time out seconds
+</span>    <span class="org-variable-name">t_o_s</span>=5
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">Command to attempt</span>
-    <span class="org-variable-name">cmd_exec</span>=
+    <span class="org-comment-delimiter"># </span><span class="org-comment">Command to attempt
+</span>    <span class="org-variable-name">cmd_exec</span>=
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">help (usage)</span>
-    <span class="org-variable-name">usage</span>=<span class="org-string">"</span>
-<span class="org-string">    usage: ${0} -h</span>
-<span class="org-string">    usage: ${0} --help</span>
-<span class="org-string">    usage: ${0}</span>
-<span class="org-string">    usage: ${0} [--] TIME CMD</span>
-<span class="org-string">"</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">help (usage)
+</span>    <span class="org-variable-name">usage</span>=<span class="org-string">"
+    usage: ${0} -h
+    usage: ${0} --help
+    usage: ${0}
+    usage: ${0} [--] TIME CMD
+"</span>
 
-    <span class="org-comment-delimiter"># </span><span class="org-comment">help (details)</span>
-    <span class="org-variable-name">help_msg</span>=<span class="org-string">"${usage}</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">help (details)
+</span>    <span class="org-variable-name">help_msg</span>=<span class="org-string">"${usage}
 
-<span class="org-string">    DESCRIPTION:</span>
-<span class="org-string">        Launch CMD, wait for it to complete, if not in time, kill</span>
+    DESCRIPTION:
+        Launch CMD, wait for it to complete, if not in time, kill
 
-<span class="org-string">    Optional arguments:</span>
-<span class="org-string">        -h\tprint usage message and exit</span>
-<span class="org-string">        --help\tprint this help message and exit</span>
-<span class="org-string">        --\t$(basename "${0}")'s argument end; required if CMD has arguments</span>
+    Optional arguments:
+        -h\tprint usage message and exit
+        --help\tprint this help message and exit
+        --\t$(basename "${0}")'s argument end; required if CMD has arguments
 
-<span class="org-string">    Optional Positional argument:</span>
-<span class="org-string">        TIME\tTime out in seconds [default: ${t_o_s}]</span>
-<span class="org-string">        CMD\tCommand to launch [default: print netinfo]</span>
-<span class="org-string">"</span>
+    Optional Positional argument:
+        TIME\tTime out in seconds [default: ${t_o_s}]
+        CMD\tCommand to launch [default: print netinfo]
+"</span>
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-<span class="org-comment-delimiter"># </span><span class="org-comment">Unsetset local variables to clean the environment.</span>
-<span class="org-function-name">unset_vars</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<span class="org-comment-delimiter"># </span><span class="org-comment">Unsetset local variables to clean the environment.
+</span><span class="org-function-name">unset_vars</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-builtin">unset</span> help_msg
     <span class="org-builtin">unset</span> usage
     <span class="org-builtin">unset</span> cmd_exec
@@ -102,44 +103,43 @@ Following section tangles code.
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
 
-<span class="org-comment-delimiter"># </span><span class="org-comment">Clean environment and exit optionally with an exit error code</span>
-<span class="org-function-name">clean_exit</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<span class="org-comment-delimiter"># </span><span class="org-comment">Clean environment and exit optionally with an exit error code
+</span><span class="org-function-name">clean_exit</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     unset_vars
     <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -n <span class="org-string">"${1}"</span> <span class="org-rainbow-delimiters-depth-2">]</span> &amp;&amp; <span class="org-rainbow-delimiters-depth-2">[</span> <span class="org-string">"${1}"</span> -ne <span class="org-string">"0"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
         <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -n <span class="org-string">"${2}"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
-            <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059</span>
-            printf <span class="org-string">"${2}\n"</span> &gt;&amp;2
+            <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059
+</span>            printf <span class="org-string">"${2}\n"</span> &gt;&amp;2
         <span class="org-keyword">fi</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2086</span>
-        <span class="org-keyword">exit</span> $<span class="org-rainbow-delimiters-depth-2">{</span><span class="org-variable-name">1</span><span class="org-rainbow-delimiters-depth-2">}</span>
+        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2086
+</span>        <span class="org-keyword">exit</span> $<span class="org-rainbow-delimiters-depth-2">{</span><span class="org-variable-name">1</span><span class="org-rainbow-delimiters-depth-2">}</span>
     <span class="org-keyword">fi</span>
     <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -n <span class="org-string">"${2}"</span> <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059</span>
-        printf <span class="org-string">"${2}\n"</span>
+        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059
+</span>        printf <span class="org-string">"${2}\n"</span>
     <span class="org-keyword">fi</span>
     <span class="org-keyword">exit</span> 0
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org547b761" class="outline-3">
-<h3 id="org547b761">Parse command</h3>
-<div class="outline-text-3" id="text-org547b761">
+<div id="outline-container-org49712aa" class="outline-3">
+<h3 id="org49712aa">Parse command</h3>
+<div class="outline-text-3" id="text-org49712aa">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Parse command line arguments</span>
-<span class="org-function-name">cli</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Parse command line arguments
+</span><span class="org-function-name">cli</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-keyword">while</span> <span class="org-rainbow-delimiters-depth-2">[</span> $<span class="org-variable-name">#</span> -gt 0 <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">do</span>
         <span class="org-keyword">case</span> <span class="org-string">"${1}"</span><span class="org-keyword"> in</span>
             -h)
-                <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059</span>
-                clean_exit 0 <span class="org-string">"${usage}"</span>
+                <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059
+</span>                clean_exit 0 <span class="org-string">"${usage}"</span>
                 ;;
             --help)
-                <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059</span>
-                clean_exit 0 <span class="org-string">"${help_msg}"</span>
+                <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck disable=SC2059
+</span>                clean_exit 0 <span class="org-string">"${help_msg}"</span>
                 ;;
             --)
                 <span class="org-builtin">shift</span> 1
@@ -169,33 +169,32 @@ Following section tangles code.
     <span class="org-keyword">fi</span>
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
-
-<div id="outline-container-org86a146f" class="outline-3">
-<h3 id="org86a146f">Execution</h3>
-<div class="outline-text-3" id="text-org86a146f">
+<div id="outline-container-org3c7a8cd" class="outline-3">
+<h3 id="org3c7a8cd">Execution</h3>
+<div class="outline-text-3" id="text-org3c7a8cd">
 </div>
-<div id="outline-container-org9a080bc" class="outline-4">
-<h4 id="org9a080bc">Guess and print net info</h4>
-<div class="outline-text-4" id="text-org9a080bc">
+<div id="outline-container-org36a4c23" class="outline-4">
+<h4 id="org36a4c23">Guess and print net info</h4>
+<div class="outline-text-4" id="text-org36a4c23">
 <p>
-The <b>OLDEST</b> part of prady_runcom&#x2026;
+The <b>OLDEST</b> part of prady_runcom&hellip;
 </p>
 <ul class="org-ul">
-<li>&#x2026; although, amended many times</li>
-<li>see [[<a href="netcheck.html">netcheck.html</a>]</li>
+<li>&hellip; although, amended many times</li>
+<li>see <a href="netcheck.html">netcheck.html</a></li>
 </ul>
 
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-comment-delimiter"># </span><span class="org-comment">Cpmmected omtermet info</span>
-<span class="org-function-name">netinfo</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
-    <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck source=./bin/netcheck.sh</span>
-    <span class="org-variable-name">net_out</span>=<span class="org-string">"$("${RUNCOMDIR}"/bin/netcheck.sh | tr '\n' ' ')"</span>
-    <span class="org-comment-delimiter"># </span><span class="org-comment">fish first arg as ip_addr and last arg as netstat</span>
-    <span class="org-variable-name">ip_addr</span>=<span class="org-string">"$(echo "${net_out}" | awk '{print $1}')"</span>
+<pre class="src src-sh"><code><span class="org-comment-delimiter"># </span><span class="org-comment">Cpmmected omtermet info
+</span><span class="org-function-name">netinfo</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck source=./bin/netcheck.sh
+</span>    <span class="org-variable-name">net_out</span>=<span class="org-string">"$("${RUNCOMDIR}"/bin/netcheck.sh | tr '\n' ' ')"</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">fish first arg as ip_addr and last arg as netstat
+</span>    <span class="org-variable-name">ip_addr</span>=<span class="org-string">"$(echo "${net_out}" | awk '{print $1}')"</span>
     <span class="org-variable-name">netstate</span>=<span class="org-string">"$(echo "${net_out}" | rev | awk '{print $1}' | rev)"</span>
     <span class="org-builtin">unset</span> net_out
     <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> $<span class="org-rainbow-delimiters-depth-3">(</span><span class="org-rainbow-delimiters-depth-4">(</span> netstate &amp; 8<span class="org-rainbow-delimiters-depth-4">)</span><span class="org-rainbow-delimiters-depth-3">)</span> = 8 <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
@@ -206,8 +205,8 @@ The <b>OLDEST</b> part of prady_runcom&#x2026;
         printf <span class="org-string">"\033[0;32m%s \e[m is current wireless ip address\n"</span> <span class="org-string">"$ip_addr"</span>
     <span class="org-keyword">else</span>
         printf <span class="org-string">"\e[1;31mInternet (GOOGLE) Not reachable\e[m\n"</span>
-        <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> $<span class="org-rainbow-delimiters-depth-3">(</span><span class="org-rainbow-delimiters-depth-4">(</span> netstate &amp; 4 <span class="org-rainbow-delimiters-depth-4">)</span><span class="org-rainbow-delimiters-depth-3">)</span> = 4 <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>  <span class="org-comment-delimiter"># </span><span class="org-comment">Intranet is connected</span>
-            printf <span class="org-string">"\033[0;31mInternet Down\e[m\n"</span>
+        <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> $<span class="org-rainbow-delimiters-depth-3">(</span><span class="org-rainbow-delimiters-depth-4">(</span> netstate &amp; 4 <span class="org-rainbow-delimiters-depth-4">)</span><span class="org-rainbow-delimiters-depth-3">)</span> = 4 <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>  <span class="org-comment-delimiter"># </span><span class="org-comment">Intranet is connected
+</span>            printf <span class="org-string">"\033[0;31mInternet Down\e[m\n"</span>
             <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> $<span class="org-rainbow-delimiters-depth-3">(</span><span class="org-rainbow-delimiters-depth-4">(</span> netstate &amp; 2 <span class="org-rainbow-delimiters-depth-4">)</span><span class="org-rainbow-delimiters-depth-3">)</span> = 2 <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
                 printf <span class="org-string">"Home network connected,\n"</span>
             <span class="org-keyword">elif</span> <span class="org-rainbow-delimiters-depth-2">[</span> $<span class="org-rainbow-delimiters-depth-3">(</span><span class="org-rainbow-delimiters-depth-4">(</span> netstate &amp; 1 <span class="org-rainbow-delimiters-depth-4">)</span><span class="org-rainbow-delimiters-depth-3">)</span> = 1 <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
@@ -219,22 +218,22 @@ The <b>OLDEST</b> part of prady_runcom&#x2026;
             printf <span class="org-string">"\e[1;33mNetwork connection Disconnected\e[m\n"</span>
         <span class="org-keyword">fi</span>
     <span class="org-keyword">fi</span>
-    <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck source=./bin/proxy_send.sh</span>
-    <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -n <span class="org-string">"${http_proxy}"</span> <span class="org-rainbow-delimiters-depth-2">]</span> <span class="org-sh-escaped-newline">\</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck source=./bin/proxy_send.sh
+</span>    <span class="org-keyword">if</span> <span class="org-rainbow-delimiters-depth-2">[</span> -n <span class="org-string">"${http_proxy}"</span> <span class="org-rainbow-delimiters-depth-2">]</span> <span class="org-sh-escaped-newline">\</span>
            &amp;&amp; <span class="org-negation-char">!</span> curl <span class="org-string">"https://duckduckgo.com/"</span> &gt; /dev/null 2&gt;&amp;1 <span class="org-sh-escaped-newline">\</span>
            &amp;&amp; <span class="org-rainbow-delimiters-depth-2">[</span> $<span class="org-rainbow-delimiters-depth-3">(</span><span class="org-rainbow-delimiters-depth-4">(</span> netstate &amp; 1 <span class="org-rainbow-delimiters-depth-4">)</span><span class="org-rainbow-delimiters-depth-3">)</span> = 1 <span class="org-rainbow-delimiters-depth-2">]</span>; <span class="org-keyword">then</span>
-        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck source=./proxy_send.sh</span>
-        <span class="org-builtin">eval</span> <span class="org-string">"${RUNCOMDIR}/bin/proxy_send.sh"</span> <span class="org-sh-escaped-newline">\</span>
+        <span class="org-comment-delimiter"># </span><span class="org-comment">shellcheck source=./proxy_send.sh
+</span>        <span class="org-builtin">eval</span> <span class="org-string">"${RUNCOMDIR}/bin/proxy_send.sh"</span> <span class="org-sh-escaped-newline">\</span>
             &amp;&amp; printf <span class="org-string">"\e[0;33mPROXY AUTH SENT\e[m\n"</span>;
         <span class="org-builtin">unset</span> auto_proxy
     <span class="org-keyword">fi</span>
     <span class="org-builtin">unset</span> o_ifs ip_addr
 <span class="org-rainbow-delimiters-depth-1">}</span>
-</pre>
+</code></pre>
 </div>
 
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-function-name">_cleanup</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+<pre class="src src-sh"><code><span class="org-function-name">_cleanup</span> <span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
     <span class="org-builtin">kill</span> %1 %2
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
@@ -254,25 +253,25 @@ The <b>OLDEST</b> part of prady_runcom&#x2026;
     <span class="org-builtin">wait</span>
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
 </div>
-<div id="outline-container-org71f59dc" class="outline-3">
-<h3 id="org71f59dc">Main routine call</h3>
-<div class="outline-text-3" id="text-org71f59dc">
+<div id="outline-container-org485d9b6" class="outline-3">
+<h3 id="org485d9b6">Main routine call</h3>
+<div class="outline-text-3" id="text-org485d9b6">
 <div class="org-src-container">
-<pre class="src src-sh"><span class="org-function-name">main</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
-    <span class="org-comment-delimiter"># </span><span class="org-comment">Main routine call</span>
-    set_vars
+<pre class="src src-sh"><code><span class="org-function-name">main</span><span class="org-rainbow-delimiters-depth-1">()</span> <span class="org-rainbow-delimiters-depth-1">{</span>
+    <span class="org-comment-delimiter"># </span><span class="org-comment">Main routine call
+</span>    set_vars
     cli <span class="org-string">"$@"</span>
     _timeout
     clean_exit
 <span class="org-rainbow-delimiters-depth-1">}</span>
 
 main <span class="org-string">"$@"</span>
-</pre>
+</code></pre>
 </div>
 </div>
 </div>
@@ -280,7 +279,7 @@ main <span class="org-string">"$@"</span>
 </div>
 <div id="postamble" class="status">
 <p class="author">Author: Pradyumna Paranjape</p>
-<p class="date">Created: Thu, 2024-07-18 10:40+0530</p>
+<p class="date">Created: Thu, 2026-12-10 19:26+0530</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
